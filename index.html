@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
 <meta name="color-scheme" content="dark">
+<script>window.__MOONLIGHT_BOOKSHELF__=true;window.__MOONLIGHT_SW_CACHE__='pwa-moonlight-v1.1.0-20261225';</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
@@ -833,6 +834,20 @@ button { color: inherit; }
 .ec-actions .ghost.warm { border-color: rgba(240, 183, 94, .55); color: #ffe0a8; background: rgba(240, 183, 94, .12); }
 .sc-full { flex: none; font-size: 13px; padding: 0 10px; white-space: nowrap; }
 
+/* ---------- 통합 도서관: 카드 배지 · 오프라인 관리 ---------- */
+.sc-chip.sc-off.saved { color: #a4f2c2; border-color: rgba(126, 224, 168, .45); background: rgba(126, 224, 168, .13); }
+.sc-builtin { color: #ffe0a8; border-color: rgba(240, 183, 94, .32); background: rgba(240, 183, 94, .1); }
+.sc-offline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 9px; }
+.sc-offline.hidden { display: none; }
+.sc-off-btn { min-height: 44px; font-size: 13px; padding: 0 12px; }
+.sc-off-btn:disabled { opacity: .72; }
+.sc-off-progress { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
+.sc-off-progress.hidden { display: none; }
+.sc-off-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(243, 232, 208, .1); overflow: hidden; }
+.sc-off-fill { width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd98f, #e9a94c); transition: width .2s ease; }
+.sc-off-text { flex: none; font-size: 11.5px; font-weight: 700; color: #ffe0a8; font-variant-numeric: tabular-nums; }
+.sc-off-note { flex: 1 1 100%; font-size: 12px; line-height: 1.45; color: var(--faint); }
+
 /* ---------- 분량 4단계 선택 · 보유 분량 배지 ---------- */
 .length-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .length-opt {
@@ -1263,39 +1278,6 @@ html.reduce-motion .canon-hint-panel { transition: none; }
 
 html.reduce-motion .reader-art { transition: none; transform: none; }
 </style>
-
-<!-- PWA_MOONLIGHT_SEED_BEGIN -->
-<script id="pwa-moonlight-seed">
-(function () {
-  'use strict';
-  // 허브 첫 접속에서도 서재에 '좁쌀 한 톨 총각'이 보이도록 story_library_v1에 시드한다.
-  // 기존 서재의 다른 이야기와 다른 저장값(moonlight_stories_v1 등)은 보존하고, 같은 id는 중복 추가하지 않는다.
-  try {
-    var KEY = 'story_library_v1';
-    var seed = [{"id":"jopsal-chonggak","title":"좁쌀 한 톨 총각","genre":"heroic","genreLabel":"⚔️ 설화·영웅담","genreName":"설화·영웅담","tagline":"좁쌀 한 톨로 시작해 만석 창고를 이룬 총각. 까치를 살리고 산적과 원수를 지혜로 넘긴 긴 이야기.","summary":"좁쌀 한 톨로 시작한 장사가 차곡차곡 불어난 총각. 까치를 살리고 산적과 원수를 지혜로 넘기며 큰 부자가 되어 가난한 이웃을 돕는다.","voiceLabel":"1인 서술 · 남자 이야기꾼","voices":["ko-kr-storyteller-1"],"speakers":{"이야기꾼":"ko-kr-storyteller-1"},"start":"intro","nodes":{"intro":{"title":"좁쌀 한 톨","chapter":"제1장","lines":[{"who":"이야기꾼","text":"옛날옛적, 깊은 산모퉁이 마을 끝 초가집에 어머니와 단둘이 사는 총각이 있었습니다. 살림은 가난했지만, 마음씨만은 누구보다 넉넉했지요. 어머니는 늘 말했습니다. '가난해도 남을 돕는 마음은 부자보다 넉넉해야 한다.'"},{"who":"이야기꾼","text":"그해 가을걷이가 끝난 빈 들녘에서, 총각은 떨어진 이삭을 줍다가 낟알 하나를 손에 쥐었습니다. 다른 집 곳간에는 벌써 가마니가 쌓였는데, 총각의 부엌에는 저녁거리조차 보이지 않았지요. <short pause> 그가 쥔 것은 좁쌀 한 톨이었습니다. 손톱만 한 그것을 오래 들여다보았습니다."},{"who":"이야기꾼","text":"'한 톨도 씨앗이란다. 쥐고 있으면 썩고, 써야 큰단다.' 어머니의 말씀을 가슴에 새기고, 총각은 좁쌀 한 톨을 쥔 채 장터로 가는 길에 올랐습니다."},{"who":"이야기꾼","text":"그런데 산모퉁이 쪽에서 까치 한 마리가 구슬프게 우는 소리가 들려왔습니다. '까악, 까악.' <short pause> 자, 총각은 어느 쪽으로 발걸음을 옮길까요?"}],"audio":"audio/jopsal-chonggak-intro.mp3","dur":64.13,"choices":[{"text":"좁쌀을 쥐고 장터로 달려간다","next":"market"},{"text":"까치 우는 산모퉁이로 간다","next":"magpie"}]},"market":{"title":"장터의 물 한 바가지","chapter":"제2장","lines":[{"who":"이야기꾼","text":"장터에 다다른 총각은 좁쌀 한 톨을 내밀며, 무엇이든 바꿔 달라고 했습니다. 장꾼들은 배를 잡고 웃었습니다. '좁쌀 한 톨로 장사를 하겠다고? 참새도 그걸로는 배부르지 않겠네!'"},{"who":"이야기꾼","text":"그때 물동이를 진 노파가 나서더니, 총각의 손바닥을 내려다보며 말했습니다. '한 톨도 귀한 씨앗이지. 내 물 한 바가지와 바꾸지. 대신 아이들에게 나눠 줄지어다.'"},{"who":"이야기꾼","text":"총각은 물을 받아 들고, 목이 탄 아이들에게 한 모금씩 나눠 주었습니다. 노파는 그 모습을 보더니, 헛간에서 닭 한 마리를 잡아 안겨 주었습니다."},{"who":"이야기꾼","text":"'이 닭이 낳은 알로 밑천을 만들어 보거라. <short pause> 그런데 저 산모퉁이에서 우는 까치는 어쩐 일인지 모르겠구나.'"},{"who":"이야기꾼","text":"물 한 바가지로 아이들의 목을 축이고 닭까지 얻은 총각은, 손에 쥔 것이 늘어난 게 신기하기만 했습니다. <short pause> 과연 이 장사는 어디까지 불어날까요?"}],"audio":"audio/jopsal-chonggak-market.mp3","dur":61.28,"choices":[{"text":"닭을 안고 장터 안쪽 닭 장수에게 간다","next":"stall"},{"text":"까치 우는 산모퉁이로 달려간다","next":"magpie"}]},"magpie":{"title":"산모퉁이의 다친 까치","chapter":"제2장","lines":[{"who":"이야기꾼","text":"산모퉁이 소나무 아래, 까치 한 마리가 날개를 질질 끌며 울고 있었습니다. 날개에 굵은 가시가 깊이 박혀 있었지요. 까치의 울음소리가 적막한 산모퉁이를 가득 울렸습니다. 총각은 발소리를 죽이며 그 곁으로 다가갔습니다."},{"who":"이야기꾼","text":"총각은 숨을 죽이고 다가가, 가시를 조심조심 뽑아 주고 찢어진 날개를 부드러운 풀잎으로 감아 주었습니다. 까치는 한동안 떨다가, 이내 울음을 그쳤습니다."},{"who":"이야기꾼","text":"까치는 고개를 갸웃하더니, 부리에 물고 있던 것을 총각의 손바닥에 톡 떨어뜨렸습니다. <short pause> 반짝이는 좁쌀 씨앗 한 줌이었습니다. 까치는 공손히 고개를 숙이기까지 했지요."},{"who":"이야기꾼","text":"까치는 훨훨 하늘로 날아올라 원을 그리며 울다가, 장터 쪽을 가리키듯 날아갔습니다. 총각은 손안의 씨앗을 한참 내려다보았습니다. <short pause> 이제 이 씨앗을 어디에 쓸까요?"}],"audio":"audio/jopsal-chonggak-magpie.mp3","dur":57.27,"choices":[{"text":"씨앗을 밭에 심으러 간다","next":"field"},{"text":"씨앗을 들고 장터로 간다","next":"stall"}]},"stall":{"title":"닭 한 마리에서 씨앗 한 자루로","chapter":"제3장","lines":[{"who":"이야기꾼","text":"총각의 물물교환은 어느새 장터의 이야깃거리가 되었습니다. 좁쌀 한 톨이 물 한 바가지가 되고, 그 인연으로 얻은 닭이 달걀을 낳고, 달걀이 다시 좁쌀 씨앗 한 자루가 되었습니다."},{"who":"이야기꾼","text":"'가난뱅이가 제법 장사꾼이 되었네!' 장꾼들은 이제 웃지 않고, 신기한 눈으로 총각을 바라보았습니다. 손 하나 까딱 않고 물건이 불어나는 셈이었지요. 장터의 아이들도 총각의 수레를 따라다니며 신기해했습니다."},{"who":"이야기꾼","text":"노파는 허리를 펴며 흐뭇하게 말했습니다. '이제 씨앗을 심을 밭이 문제로구나. <short pause> 아니면 그대로 방앗간 앞에 앉아 장사를 해도 좋고.'"},{"who":"이야기꾼","text":"총각은 씨앗 자루를 안고 한참을 생각했습니다. 손에는 좁쌀이, 눈앞에는 넓은 들판과 시끌벅적한 장터가 함께 펼쳐졌지요. 어느 쪽으로 가야 좁쌀이 더 잘 클까요?"}],"audio":"audio/jopsal-chonggak-stall.mp3","dur":56.4,"choices":[{"text":"씨앗 한 자루를 들고 밭으로 간다","next":"field"},{"text":"방앗간 앞에 자리를 잡고 장사를 시작한다","next":"mill"}]},"field":{"title":"좁쌀밭에 내린 풍년","chapter":"제3장","lines":[{"who":"이야기꾼","text":"총각은 빌린 밭 한 뙈기를 갈아 씨앗을 심었습니다. 아침마다 개울물을 길어 나르고, 밤이면 밭머리에서 이슬을 지켜보았습니다. 손톱 밑에 흙이 들어도 웃으며 일했지요."},{"who":"이야기꾼","text":"그때마다 까치 한 마리가 소나무 가지에 앉아 밭을 내려다보았습니다. 총각이 고쳐 준, 바로 그 까치였지요. 까치는 때때로 내려와 벌레를 쪼아 주었습니다."},{"who":"이야기꾼","text":"가을이 되자 좁쌀밭은 황금빛 물결로 출렁였습니다. 이삭마다 낟알이 꽉 차서, 한 뙈기 밭에서 가마니 세 개가 나왔습니다. 이삭을 만져 보던 이웃들은 저마다 감탄하며 입을 다물지 못했지요."},{"who":"이야기꾼","text":"'한 톨도 씨앗이란 말이 정말이었구나.' 총각은 첫 이삭을 어머니께 바치고, 남은 좁쌀을 어찌할지 밤새 생각했습니다. <short pause> 찧어 팔까, 아니면 더 키울까요?"}],"audio":"audio/jopsal-chonggak-field.mp3","dur":57.75,"choices":[{"text":"풍년 든 좁쌀을 방앗간에 찧으러 간다","next":"mill"},{"text":"좁쌀가마를 쌓으며 장사를 키운다","next":"barn"}]},"mill":{"title":"방앗간 앞의 첫 장사","chapter":"제4장","lines":[{"who":"이야기꾼","text":"총각은 좁쌀을 방앗간에 찧어 떡과 엿을 만들었습니다. 김이 모락모락 나는 떡 냄새에 장터 사람들이 하나둘 모여들었습니다."},{"who":"이야기꾼","text":"'한 톨 좁쌀로 만든 떡이 이렇게 고소하다니!' 떡은 금세 동이 났고, 총각의 손에는 동전이 차곡차곡 쌓였습니다. 엿을 사 가는 아이들 웃음소리도 장터에 가득했지요. 총각은 떡값을 반으로 깎아 주어 아이들을 더 좋아하게 만들었습니다."},{"who":"이야기꾼","text":"총각은 번 돈으로 좁쌀을 더 사 들였습니다. 한 톨이 한 자루가 되고, 한 자루가 열 자루가 되는 것은 그리 오래 걸리지 않았습니다. 해가 갈수록 방앗간 앞에는 총각의 떡을 사려는 줄이 길게 늘어섰지요."},{"who":"이야기꾼","text":"그즈음 장터에는 수상한 소문이 돌았습니다. 고갯길에 산적이 나타났고, 큰 상인 박 첨지가 총각을 유심히 살피기 시작했다는 것이었지요. 누군가 총각의 창고를 몰래 엿보고 있었습니다."}],"audio":"audio/jopsal-chonggak-mill.mp3","dur":59.98,"choices":[{"text":"좁쌀을 싣고 고갯길로 나선다","next":"bandit"},{"text":"번 돈으로 좁쌀을 더 사 들여 창고를 채운다","next":"barn"}]},"barn":{"title":"불어나는 좁쌀가마","chapter":"제4장","lines":[{"who":"이야기꾼","text":"총각의 초가집 옆 빈터에 좁쌀가마가 하나둘 쌓이기 시작했습니다. 하나였던 가마니가 열이 되고, 열이 되니 쉰이 되었습니다. 초가집 옆으로 새 창고를 지어야 할 형편이었지요."},{"who":"이야기꾼","text":"마을 사람들은 총각을 '좁쌀 총각'이라 부르며 구경하러 왔습니다. 총각은 그래도 아침마다 좁쌀 한 톨을 손바닥에 올려놓고, 어머니의 말을 되새겼습니다. 번 돈의 일부로 마을 우물을 고쳐 주기도 했지요."},{"who":"이야기꾼","text":"그런데 바로 그 무렵, 장터에서 제일 큰 상인 박 첨지가 창고를 둘러보며 입맛을 다시더니 말했습니다. '좁쌀가마를 모두 내게 넘기면, 은화를 후하게 주지. 어린 양반이 감히 나를 이길 셈이냐?'"},{"who":"이야기꾼","text":"총각이 고개를 젓자 박 첨지의 눈빛이 차갑게 번뜩였습니다. 얼마 뒤 고갯길에 산적이 나타났다는 소문이 마을에 퍼졌습니다. <short pause> 총각은 어느 쪽으로 나서야 할까요?"}],"audio":"audio/jopsal-chonggak-barn.mp3","dur":59.9,"choices":[{"text":"좁쌀가마를 싣고 고갯길로 나선다","next":"bandit"},{"text":"박 첨지가 보낸 사자를 따라 원수의 집으로 간다","next":"enemy"}]},"bandit":{"title":"고갯길의 산적","chapter":"제5장","lines":[{"who":"이야기꾼","text":"소문이 무섭게도, 고갯길 중턱에서 산적 떼가 길을 막아섰습니다. 두목은 넓은 칼을 어깨에 얹고 호탕하게 웃었습니다. 산적들은 좁쌀가마를 가리키며 웅성거렸지요."},{"who":"이야기꾼","text":"'이 길을 지나려면 통행세를 내야 한다. 좁쌀가마를 모두 내려놓고, 가던 길이나 가라!' 칼날이 달빛에 차갑게 번쩍였습니다. 길가의 나그네들은 벌벌 떨며 돌아섰습니다."},{"who":"이야기꾼","text":"총각은 가마니 곁에 서서 눈을 감았다가, 천천히 웃으며 품에서 작은 장부 한 권을 꺼냈습니다. 겁먹긴커녕 목소리가 한결 곱고 또박또박했습니다. 산적들도 웅성거림을 멈추고 총각을 바라보았습니다."},{"who":"이야기꾼","text":"'두목 어른, 칼로 빼앗으면 오늘 한 번이지만, 제 장부에 이름을 올리시면 해마다 몫을 드립니다. <short pause> 어느 쪽이 이득이겠습니까?' 두목의 눈이 슬슬 흔들리기 시작했습니다."}],"audio":"audio/jopsal-chonggak-bandit.mp3","dur":60.38,"choices":[{"text":"두목과 수수께끼로 지혜를 겨룬다","next":"ambush"},{"text":"산적들이 일러 준 원수의 밀서를 받아 든다","next":"court"}]},"enemy":{"title":"원수 박 첨지의 함정","chapter":"제5장","lines":[{"who":"이야기꾼","text":"한편 박 첨지는 총각의 창고를 탐내다 못해, 관아에 거짓 장부를 내고 총각을 도둑으로 몰았습니다. '그 많은 좁쌀가마는 대체 어디서 훔친 것이냐!'"},{"who":"이야기꾼","text":"관속들이 들이닥쳐 창고 문에 관청 봉인을 붙이자, 장터 사람들은 총각을 '원수'라 부르며 손가락질했습니다. 총각의 원수는 바로 그 박 첨지였지요. 누구도 총각의 편을 들지 못했습니다."},{"who":"이야기꾼","text":"총각은 조금도 흔들리지 않고 밤마다 등불을 밝혀 장부를 정리했습니다. 좁쌀 한 톨로 산 물, 얻은 닭, 받은 씨앗까지 모든 거래가 또박또박 적혀 있었지요."},{"who":"이야기꾼","text":"그리고 며칠 뒤, 고갯길에서 산적 떼가 움직이기 시작했습니다. <short pause> 박 첨지가 판을 짜 놓았으니, 총각은 어떻게 맞서야 할까요? 지혜를 겨룰 무대는 관아와 고갯길, 두 곳이었습니다."}],"audio":"audio/jopsal-chonggak-enemy.mp3","dur":57.18,"choices":[{"text":"관아로 나아가 송사로 지혜를 겨룬다","next":"court"},{"text":"산적 떼가 움직인 고갯길로 달려간다","next":"ambush"}]},"ambush":{"title":"산적 두목과의 지혜 시합","chapter":"제6장","lines":[{"who":"이야기꾼","text":"두목은 총각의 말이 마음에 들었는지 배를 잡고 웃더니, 수수께끼 세 가지를 내놓았습니다. '맞히면 길을 열어 주지. 틀리면 가마니를 다 내려놓아야 한다!'"},{"who":"이야기꾼","text":"첫째, '먹어도 배부르지 않고, 쌓아도 창고가 차지 않는 것은?' 총각은 손바닥에 좁쌀 한 톨을 올리고 답했습니다. '욕심이옵니다.' 산적들이 우르르 웃었습니다."},{"who":"이야기꾼","text":"둘째와 셋째도 총각은 막힘없이 답했습니다. 두목은 칼을 내려놓고 무릎을 탁 쳤습니다. '네가 이겼으니 길을 가라. 대신 우리 이름도 그 장부에 올려라!'"},{"who":"이야기꾼","text":"그러자 두목이 목소리를 낮추어 일렀습니다. '우리를 고용한 자가 있소. 원수 박 첨지가 쓴 밀서가 우리 손에 있으니, 이제 네 차례다.' <short pause> 총각은 밀서를 받아 들고 웃었습니다."}],"audio":"audio/jopsal-chonggak-ambush.mp3","dur":56.62,"choices":[{"text":"두목이 건넨 은화 자루로 큰 창고를 연다","next":"rich"},{"text":"달빛 아래 까치가 우는 산모퉁이로 간다","next":"moon"}]},"court":{"title":"원수의 송사, 뒤집히다","chapter":"제6장","lines":[{"who":"이야기꾼","text":"총각은 관아 마당에 떳떳하게 나아가, 좁쌀 한 톨에서 시작한 장부를 펼쳤습니다. 물 한 바가지, 닭 한 마리, 씨앗 한 줌까지, 모든 거래가 꼬리에 꼬리를 물었지요. 원님 앞에서도 총각의 목소리는 조금도 떨리지 않았습니다."},{"who":"이야기꾼","text":"박 첨지가 거짓 장부를 흔들며 덤벼들자, 총각은 낡은 영수증과 이웃들의 증언을 반듯하게 늘어놓았습니다. 좁쌀가마 하나하나에 사연이 또박또박 적혀 있었습니다. 좁쌀 한 톨을 주운 들녘의 이야기까지 말이지요."},{"who":"이야기꾼","text":"그때 산적 두목이 관아 문을 밀치고 들어와 밀서를 바닥에 내던졌습니다. '이자가 우리를 고용해 장삿길을 막게 한 문서요!' 관아 안이 술렁였습니다."},{"who":"이야기꾼","text":"원님의 얼굴이 굳었습니다. 판정은 단 한 번, 박 첨지의 거짓이 세상에 드러나는 순간이었습니다. 관아 마당에는 구경하던 백성들이 빼곡했습니다. <short pause> 자, 이제 원수의 재산을 어떻게 할까요?"}],"audio":"audio/jopsal-chonggak-court.mp3","dur":56.64,"choices":[{"text":"원수의 창고를 넘겨받아 큰 부자가 된다","next":"rich"},{"text":"창고 지하에서 발견한 낡은 좁쌀 자루를 연다","next":"end_twist"}]},"rich":{"title":"만석꾼 총각","chapter":"제7장","lines":[{"who":"이야기꾼","text":"그해 가을, 총각의 창고에는 좁쌀가마가 백 개가 넘게 쌓였습니다. 마을 사람들은 이제 총각을 '만석꾼'이라 부르며 고개를 숙였습니다. 장터의 큰 상인들도 그 앞에서 말을 낮추고 머리를 조아렸지요."},{"who":"이야기꾼","text":"총각은 너무 많은 재물을 손에 쥐자 문득 겁이 났습니다. '이 좁쌀을 한 톨도 씨앗처럼 쓰지 않고 쥐고만 있으면, 결국 썩는 것은 아닐까?' 그는 밤이면 창고 앞에서 오래 앉아 있었습니다."},{"who":"이야기꾼","text":"그날 밤, 창고 앞에 앉아 있자 소나무 가지에서 까치 한 마리가 울었습니다. 어머니의 말씀과 까치의 울음이 겹쳐 들렸습니다. '한 톨도 씨앗이란다.' 까악, 까악, 길게 우는 소리에 총각은 고개를 들었습니다."},{"who":"이야기꾼","text":"<short pause> 쌓아 둘 것인가, 나눌 것인가. 큰 부자가 된 총각은 어떤 길을 걸을까요? 은화가 아닌, 그의 마음이 답을 내려야 할 때였습니다."}],"audio":"audio/jopsal-chonggak-rich.mp3","dur":60.6,"choices":[{"text":"창고 문을 열어 가난한 이웃과 나눈다","next":"charity"},{"text":"까치에게 은혜를 갚으러 산모퉁이로 간다","next":"moon"}]},"moon":{"title":"달빛 아래 까치","chapter":"제7장","lines":[{"who":"이야기꾼","text":"달이 유난히 밝은 밤이었습니다. 마을은 잠들고, 산모퉁이에는 달빛만 고요히 내려앉았습니다. 총각이 소나무 아래에 서자, 까치 한 마리가 가지에서 내려와 총각의 어깨에 앉았습니다."},{"who":"이야기꾼","text":"총각이 고쳐 준 그 까치였습니다. 총각이 손바닥을 펴 보이자, 까치는 부리로 톡 건드리며 작은 소리로 속삭였습니다. 그 소리는 바람결에 실려 총각의 귀에 또렷이 들어왔습니다."},{"who":"이야기꾼","text":"'한 톨도 씨앗이란다. <short pause> 쥐고 있으면 썩고, 써야 큰단다.' 어머니가 살아 계실 때 늘 하시던 말이었습니다. 달빛 아래 까치의 눈망울이 어쩐지 어머니를 닮아 보였지요."},{"who":"이야기꾼","text":"총각의 눈에서 눈물이 뚝 떨어졌습니다. 까치는 하늘로 날아올라 달빛 속에서 빙글 돌더니, 어디론가 사라졌습니다. 총각은 그 뒤를 바라보다가, 천천히 발걸음을 옮겼습니다."}],"audio":"audio/jopsal-chonggak-moon.mp3","dur":62.17,"choices":[{"text":"까치가 사라진 곳을 따라 달빛 산길을 넘는다","next":"end_odd"},{"text":"까치의 말을 가슴에 새기고 이웃 곁으로 돌아간다","next":"end_happy"}]},"charity":{"title":"열린 창고 문","chapter":"제8장","lines":[{"who":"이야기꾼","text":"이튿날 아침, 총각은 창고 문을 활짝 열고 마을 사람들을 불렀습니다. 가난한 이웃마다 좁쌀 한 자루씩, 차례차례 나눠 주었습니다. 굶던 노인네 집에도 김이 모락모락 나는 밥짓는 연기가 올랐지요."},{"who":"이야기꾼","text":"'한 톨이 이렇게 큰 창고가 될 줄 누가 알았겠어요.' 어머니들은 눈물을 닦았고, 아이들은 좁쌀밥 냄새에 환하게 웃었지요. 마을 골목마다 오랜만에 밥 짓는 연기가 피어올랐습니다. 총각은 이웃들의 손을 하나씩 잡아 주며 자루를 건넸습니다."},{"who":"이야기꾼","text":"그런데 마지막 자루를 건네던 순간, 총각의 손이 멈췄습니다. 자루 자락에 박 첨지의 이름표가 달려 있었습니다. 총각은 이름표를 들고 한참을 들여다보았습니다."},{"who":"이야기꾼","text":"알고 보니 그 자루는 박 첨지의 창고에서 넘어온 것이었습니다. <short pause> 총각은 글쎄, 이 이름표를 어찌하면 좋을까요? 마을 사람들은 저마다 고맙다고 허리를 굽혔습니다."}],"audio":"audio/jopsal-chonggak-charity.mp3","dur":62.29,"choices":[{"text":"이름표를 떼어 내고 해마다 나누기로 한다","next":"end_happy"},{"text":"이름표의 내력을 파헤쳐 보기로 한다","next":"end_twist"}]},"end_happy":{"title":"한 톨이 백 가마가 되어 돌아오다","chapter":"종장","lines":[{"who":"이야기꾼","text":"총각은 그날부터 해마다 가을이면 창고 문을 활짝 열었습니다. 가난한 이웃마다 좁쌀 한 자루씩, 해마다 빠짐없이 나눠 주었지요. 해가 갈수록 창고는 더 커졌고, 배를 곯는 집은 더 줄었습니다."},{"who":"이야기꾼","text":"좁쌀은 해마다 불어났고, 마을에는 굶는 사람이 없어졌습니다. 그는 좁쌀 한 톨을 주운 들녘에 큰 곳간을 짓고, 그 앞에 작은 팻말을 세웠습니다. '한 톨도 씨앗이란다.'"},{"who":"이야기꾼","text":"까치 한 마리가 해마다 가을이면 곳간 지붕에 앉아 울었습니다. 마을 사람들은 그 소리를 들으며 풍년을 축하했습니다. 곳간 앞 팻말은 해마다 새로 칠해졌지요."},{"who":"이야기꾼","text":"좁쌀 한 톨로 시작한 장사는, 결국 온 마을의 밥상이 되었습니다. 총각의 웃음소리는 그해 겨울에도, 그 이듬해에도 마을 끝까지 넉넉하게 퍼졌지요. 그 팻말을 본 아이들은 해마다 그 말을 외우며 자랐습니다."}],"audio":"audio/jopsal-chonggak-end_happy.mp3","dur":59.79,"choices":[],"ending":{"type":"해피","title":"한 톨이 백 가마가 되어 돌아오다","summary":"좁쌀 한 톨에서 시작한 총각은 큰 부자가 되어 이웃과 나눴고, 마을에는 굶는 사람이 없어졌다.","reflection":"한 톨도 씨앗이란다. 쥐고 있으면 썩고, 나누면 온 마을이 배부르다."}},"end_odd":{"title":"줄지 않는 좁쌀 한 톨","chapter":"종장","lines":[{"who":"이야기꾼","text":"총각은 까치가 사라진 달빛 산길을 따라갔습니다. 산모퉁이 너머, 아무도 모르던 빈터에 낡은 좁쌀 자루 하나가 놓여 있었습니다. 달빛이 자루 위에 내려앉아 은빛으로 빛났지요."},{"who":"이야기꾼","text":"자루를 열자 안에서는 좁쌀 한 톨이 반짝하고 빛났습니다. 그런데 아무리 쏟아 내도, 자루 바닥에는 늘 좁쌀 한 톨이 남아 있었습니다. 신기하기도 하고, 조금은 무섭기도 했습니다."},{"who":"이야기꾼","text":"총각은 그 자루로 이웃을 돕고, 돕고 또 도왔습니다. 그러나 어느 날 자루를 세어 보니, 좁쌀은 단 한 톨도 줄지 않았습니다. 이웃들도 그 자루를 '까치 자루'라 불렀지요."},{"who":"이야기꾼","text":"그날 밤, 까치가 창가에 앉아 사람의 말로 울었습니다. '한 톨도 씨앗이란다.' <short pause> 총각은 끝내 그 까치의 이름을 알지 못했습니다. 다만 그 소리만은 평생 잊히지 않았습니다."}],"audio":"audio/jopsal-chonggak-end_odd.mp3","dur":60.26,"choices":[],"ending":{"type":"기묘","title":"줄지 않는 좁쌀 한 톨","summary":"까치가 가리킨 낡은 자루 — 아무리 쏟아도 바닥에 늘 좁쌀 한 톨이 남아 있었다.","reflection":"주는 쪽은 줄지 않는다. 다만 그 까치가 누구였는지는 아무도 모른다."}},"end_twist":{"title":"원수는 아버지의 오랜 친구였다","chapter":"종장","lines":[{"who":"이야기꾼","text":"총각이 낡은 좁쌀 자루에 붙은 이름표의 내력을 캐 보니, 그 창고는 본래 총각의 아버지가 젊은 날 세운 곳이었습니다. 아버지가 세상을 뜨기 전, 어린 총각에게 남긴 것은 좁쌀 한 톨과 이 창고뿐이었지요. 어머니는 평생 그 이야기를 하지 못했고, 총각은 박 첨지를 줄곧 원수로만 알고 지냈습니다."},{"who":"이야기꾼","text":"박 첨지는 아버지의 오랜 친구였습니다. 그는 총각이 재물에 눈이 멀까 봐 일부러 원수처럼 굴며, 산적을 고용하고 송사를 걸어 총각의 됨됨이를 시험했던 것입니다."},{"who":"이야기꾼","text":"'네가 좁쌀 한 톨을 지키며 지혜로 나를 넘겼으니, 이제 진짜 주인은 너로구나.' 박 첨지는 창고 열쇠를 내밀고 깊이 고개를 숙였습니다. 총각의 손이 조금 떨렸지요."},{"who":"이야기꾼","text":"총각은 이윽고 깨달았습니다. 그토록 미워했던 원수가, 사실은 자신을 부자로 만들어 준 마지막 은인이었음을. 그리고 그날 밤, 창가에 앉은 까치가 유난히 길게 울었습니다."}],"audio":"audio/jopsal-chonggak-end_twist.mp3","dur":66.07,"choices":[],"ending":{"type":"반전","title":"원수는 아버지의 오랜 친구였다","summary":"이름표의 내력을 캐 보니 창고는 아버지가 남긴 것. 원수라 여겼던 박 첨지는 총각을 시험한 은인이었다.","reflection":"평생의 원수라 여긴 사람이, 사실은 가장 먼저 손을 내밀어 준 사람이었다."}}},"totalSec":1018.71,"tense":["ambush","enemy","court","end_twist"],"builtin":false,"catalogId":"jopsal-chonggak","length":"epic","availableLengths":["epic"],"voice":"man"}];
-    var raw = localStorage.getItem(KEY);
-    var doc = null; var shape = "stories";
-    if (raw !== null) { try { doc = JSON.parse(raw); } catch (e) { doc = null; } }
-    if (Array.isArray(doc)) { shape = "array"; }
-    else if (doc && typeof doc === "object") { if (!Array.isArray(doc.stories)) doc.stories = []; }
-    else { doc = { stories: [] }; shape = "stories"; }
-    var list = (shape === "array") ? doc : doc.stories;
-    var byId = {}; list.forEach(function (x) { if (x && x.id) byId[x.id] = x; });
-    var changed = false;
-    seed.forEach(function (s) {
-      var ex = byId[s.id];
-      if (ex) {
-        if (!Array.isArray(ex.availableLengths)) ex.availableLengths = [];
-        (s.availableLengths || []).forEach(function (l) { if (ex.availableLengths.indexOf(l) < 0) { ex.availableLengths.push(l); changed = true; } });
-        return;
-      }
-      list.push(s); byId[s.id] = s; changed = true;
-    });
-    if (changed) localStorage.setItem(KEY, JSON.stringify(shape === "array" ? list : doc));
-  } catch (e) {}
-})();
-</script>
-<!-- PWA_MOONLIGHT_SEED_END -->
 </head>
 <body class="genre-none">
 
@@ -1382,10 +1364,10 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
       </div>
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="librarySearch" type="text" placeholder="제목·내용·분위기로 이야기 찾기" autocomplete="off" aria-label="서재에서 이야기 검색">
+        <input id="librarySearch" type="text" placeholder="제목·키워드로 책 찾기" autocomplete="off" aria-label="서재에서 이야기 검색">
         <button id="btnClearSearch" type="button" class="search-clear hidden" aria-label="검색 지우기">✕</button>
       </div>
-      <div id="filterPills" class="filter-row" role="group" aria-label="분위기 필터"></div>
+      <div id="filterPills" class="filter-row" role="group" aria-label="서재 필터"></div>
       <div id="libraryA11y" class="a11y-row lib-quick" role="group" aria-label="읽기 빠른 설정">
         <button type="button" class="toggle-btn" data-toggle="motion" aria-pressed="false" aria-label="연출 줄이기 (번쩍임·흔들림 끄기)" title="번쩍임·흔들림 끄기"><span class="toggle-dot" aria-hidden="true"></span>✨ 연출 줄이기<span class="tg-state">꺼짐</span></button>
         <button type="button" class="toggle-btn" data-toggle="quiet" aria-pressed="false" aria-label="조용한 읽기 — 음성 없이 대본만 보기" title="음성 없이 대본만 조용히 읽기"><span class="toggle-dot" aria-hidden="true"></span><span class="tq-label">🔊 음성 포함</span></button>
@@ -1641,7 +1623,7 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
 (function () {
   'use strict';
 
-  var STORIES = [{"id":"fox-sister","title":"여우 누이와 밤길","genre":"horror","genreLabel":"🌙 전설의 고향","genreName":"전설의 고향","tagline":"해 질 무렵 고갯길, 숨진 줄 알았던 누이가 달빛 아래 당신을 부른다.","summary":"해가 지자 안개가 내려앉은 산모퉁이. 등 뒤에서 낯익은 목소리가 발걸음을 붙잡는다. 어젯밤 숨진 줄 알았던 누이가 달빛 아래 서 있다.","voiceLabel":"2인 대화 · 남자 이야기꾼 + 여자 이야기꾼","voices":["ko-kr-storyteller-1","ko-kr-storyteller-9"],"speakers":{"이야기꾼":"ko-kr-storyteller-1","누이":"ko-kr-storyteller-9"},"start":"intro","nodes":{"intro":{"title":"해 질 무렵, 고갯길","chapter":"제1장","lines":[{"who":"이야기꾼","text":"해가 지자 산모퉁이에 안개가 내려앉았다. 당신은 서둘러 고갯길을 오르는데, 등 뒤에서 낯익은 목소리가 발걸음을 붙잡았다."},{"who":"누이","text":"오빠, 나야. <short pause> 날 두고 먼저 가면 어떻게 해."},{"who":"이야기꾼","text":"돌아보니 붉은 치마를 입은 누이가 달빛 아래 서 있었다. 어젯밤 숨진 줄 알았던, 바로 그 누이가."}],"choices":[{"text":"누이의 손을 잡는다","next":"a"},{"text":"모른 척 걸음을 옮긴다","next":"b"}],"dur":29.3},"a":{"title":"장승 곁의 촛불","chapter":"제2장","lines":[{"who":"이야기꾼","text":"당신은 누이의 손을 잡았다. 손끝이 썩은 나뭇잎처럼 차가웠지만, 누이는 환하게 웃으며 앞장섰다."},{"who":"누이","text":"오빠, 저 장승 앞에 촛불이 켜져 있어. <short pause> 저 불을 꺼야 우리 집에 들어갈 수 있어."},{"who":"이야기꾼","text":"길가 장승 앞에는 누가 켜 놓은 듯 붉은 촛불이 흔들리고 있었다. 불꽃 그림자가 꼬리처럼 길게 늘어졌다."}],"choices":[{"text":"촛불을 끈다","next":"c"},{"text":"장승에게 말을 건다","next":"end_odd"}],"dur":24.0},"b":{"title":"붉은 고무신","chapter":"제2장","lines":[{"who":"이야기꾼","text":"당신은 모른 척 고갯길을 걸었다. 그런데 세 걸음도 못 가서 발이 땅에 붙은 듯 멈췄다. 길 한가운데에 붉은 고무신 한 짝이 놓여 있었다."},{"who":"누이","text":"오빠, 신발을 벗고 오면 안 돼? <sigh> 그냥 나를 업고 가면 되잖아."},{"who":"이야기꾼","text":"뒤따라오던 발소리가 뚝 끊겼다. 고요 속에서 멀리 절에서 새벽 종이 한 번 울렸다."}],"choices":[{"text":"고개를 돌아 누이를 본다","next":"end_odd"},{"text":"고무신을 주워 든다","next":"end_twist"}],"dur":26.9},"c":{"title":"빈집의 아궁이","chapter":"제3장","lines":[{"who":"이야기꾼","text":"촛불이 꺼지자 장승의 얼굴이 검게 물들었다. 누이는 당신의 손을 끌어 산기슭의 빈집으로 들어갔다."},{"who":"누이","text":"여기서 새벽만 기다리면 돼. <short pause> 오빠, 아궁이에 불 좀 지펴 줘. 내가 쌀 씻을게."},{"who":"이야기꾼","text":"부엌에는 쌀이 반 됫박, 다 식은 아궁이, 그리고 아직 사람 냄새가 남은 방이 있었다."}],"choices":[{"text":"아궁이에 불을 지핀다","next":"end_happy"},{"text":"방 안의 자물쇠를 연다","next":"end_twist"}],"dur":23.3},"end_odd":{"title":"달빛 아래 사라진 붉은 꼬리","chapter":"종장","lines":[{"who":"이야기꾼","text":"장승에게 말을 건 순간, 누이의 눈에서 붉은 빛이 번쩍였다. 장승은 나직이 '꼭 묻지 마라'고, 바람 같은 소리로 속삭였다."},{"who":"누이","text":"오빠, <short pause> 너는 알고 있으면서 모르는 척하는구나."},{"who":"이야기꾼","text":"달빛이 구름을 벗어나자 누이의 그림자에서 길고 붉은 꼬리 하나가 미끄러져 사라졌다. 고갯길에는 가느다란 웃음소리만 남았다."}],"ending":{"type":"기묘","title":"달빛 아래 사라진 붉은 꼬리","summary":"달 아래 드러난 누이의 정체. 꼬리는 사라지고 웃음만 남았다.","reflection":"여우는 사람을 속이는 게 아니라, 사람이 보고 싶은 것만 보여 준다."},"dur":29.7},"end_twist":{"title":"여우보다 더 무서운 소원의 대가","chapter":"종장","lines":[{"who":"이야기꾼","text":"누이는 당신이 그것을 손에 쥐자마자 무릎을 꿇고 기뻐했다. '약속했지, 오빠. 내가 하루만 살게 해 주면 네 소원을 하나 들어 준다고.'"},{"who":"누이","text":"오빠가 바란 건 <short pause> 내가 아니었잖아. <sigh> 그 아이는 이제 네 것이야."},{"who":"이야기꾼","text":"새벽, 빈집 뒤편에서 아기 울음이 터졌다. 누이가 아니라, 당신이 여우에게 목숨을 팔아 산 셈이었다."}],"ending":{"type":"반전","title":"여우보다 더 무서운 소원의 대가","summary":"여우를 등에 업고 소원을 빈 대가. 새벽의 울음소리는 누이의 것이 아니었다.","reflection":"가장 무서운 것은 여우의 꼬리가 아니라, 그 앞에서 빈 손을 내미는 욕심이다."},"dur":30.7},"end_happy":{"title":"무사히 고개를 넘은 새벽","chapter":"종장","lines":[{"who":"이야기꾼","text":"장작이 타닥, 아궁이에 불이 붙자 방에서 인기척이 사라졌다. 누이는 창가에 앉아 새벽 별을 오래 바라보았다."},{"who":"누이","text":"오빠, <short pause> 예전에 네가 나를 업고 고개를 넘어 준 걸 기억해? <sigh> 나는 이제 혼자 갈 수 있어."},{"who":"이야기꾼","text":"첫닭이 울자 누이의 몸이 달빛처럼 옅어졌다. 당신은 무사히 고개를 넘어, 해 뜨는 장터에서 멍하니 서 있었다."}],"ending":{"type":"해피","title":"무사히 고개를 넘은 새벽","summary":"아궁이 불이 이끈 새벽. 누이는 달빛처럼 옅어지며 길을 열어 주었다.","reflection":"한밤의 두려움은, 따뜻한 불 한 줌에 길을 내주고 물러난다."},"dur":34.1}},"totalSec":198.0,"tense":["end_odd","end_twist"],"builtin":true,"availableLengths":["short"]},{"id":"goblin-tavern","title":"도깨비 방망이와 달빛 주막","genre":"folk","genreLabel":"📖 구전동화·민담","genreName":"구전동화·민담","tagline":"눈 내린 밤 산모퉁이에 나타난 달빛 주막과 도깨비들의 요술 방망이.","summary":"눈 내리던 밤, 산모퉁이에 초록 불을 밝힌 '달빛 주막'이 나타났다. 그 안에는 도깨비들과 요술 방망이, 그리고 메밀묵 냄새가 가득했다.","voiceLabel":"1인 서술 · 여자 이야기꾼","voices":["ko-kr-storyteller-9"],"speakers":{"이야기꾼":"ko-kr-storyteller-9"},"start":"intro","nodes":{"intro":{"title":"눈 내리던 밤, 달빛 주막","chapter":"제1장","lines":[{"who":"이야기꾼","text":"눈 내리던 밤, 장작을 지고 가던 당신은 산모퉁이에서 초록 불을 밝힌 주막을 발견했습니다. 간판에는 '달빛 주막'이라 적혀 있었지요."},{"who":"이야기꾼","text":"문 안에서는 씩씩한 웃음소리와 구수한 메밀묵 냄새가 새어 나왔습니다. <short pause> 손잡이를 잡기 전, 당신은 잠시 멈춰 섰습니다."}],"choices":[{"text":"주막 문을 밀고 들어간다","next":"a"},{"text":"마구간에 숨어 지켜본다","next":"b"}],"dur":25.3},"a":{"title":"주막 안의 도깨비들","chapter":"제2장","lines":[{"who":"이야기꾼","text":"문을 여니 방망이를 든 도깨비들이 둥그렇게 둘러앉아 있었습니다. 놀란 당신을 보더니, 제일 큰 도깨비가 퉁명스레 말했습니다."},{"who":"이야기꾼","text":"'어이, 눈길에 지친 사람이구나. <short pause> 여기 앉아. 대신 우리랑 한 판 놀아야 주지.'"},{"who":"이야기꾼","text":"탁자 위에는 요술 방망이 하나가 달빛을 받아 반짝이고 있었습니다."}],"choices":[{"text":"도깨비 씨름에 나선다","next":"c"},{"text":"방망이를 슬쩍 집어 든다","next":"end_odd"}],"dur":23.7},"b":{"title":"마구간 문틈","chapter":"제2장","lines":[{"who":"이야기꾼","text":"당신은 마구간에 몸을 숨기고 문틈으로 안을 들여다보았습니다. 도깨비들은 방망이로 탁자를 치며 노래를 불렀지요."},{"who":"이야기꾼","text":"'나와라 뚝딱, 메밀묵 나와라! 나와라 뚝딱, 장작 한 짐 나와라!'"},{"who":"이야기꾼","text":"그때 등 뒤에서 누군가 어깨를 툭 쳤습니다. 고개를 돌리니, 코가 방망이만 한 도깨비가 키득거리고 있었습니다."}],"choices":[{"text":"방망이를 빼앗는다","next":"end_odd"},{"text":"도깨비에게 장작을 바친다","next":"end_twist"}],"dur":26.2},"c":{"title":"씨름판 한 판","chapter":"제3장","lines":[{"who":"이야기꾼","text":"도깨비는 씨름을 좋아합니다. 당신은 도깨비의 허리춤을 잡았고, 구경하던 도깨비들이 북을 두드리며 환호했습니다."},{"who":"이야기꾼","text":"'한 판만 이겨 봐라! 이기면 방망이를 빌려주지. <short pause> 대신 지면, 네 장작은 우리 몫이다!'"},{"who":"이야기꾼","text":"힘겹게 마지막 한 판을 넘기자, 도깨비들이 웃으며 방망이를 내밀었습니다. '자, 무엇을 만들고 싶으냐?'"}],"choices":[{"text":"마을 사람들과 나눌 장작을 만들며 '나와라 뚝딱!'","next":"end_happy"},{"text":"욕심껏 금고를 만들며 '나와라 뚝딱!'","next":"end_twist"}],"dur":25.3},"end_odd":{"title":"도깨비 씨름 한 판과 은빛 엽전","chapter":"종장","lines":[{"who":"이야기꾼","text":"당신이 방망이를 쥐자, 도깨비들은 화내기는커녕 배를 잡고 웃었습니다. '그 방망이는 우리도 잘 못 다루지!'"},{"who":"이야기꾼","text":"큰 도깨비가 씨름판을 벌였고, 당신은 어느새 엉덩방아를 찧고 말았지요. 대신 은빛 엽전 한 꾸러미가 손에 쥐어졌습니다."},{"who":"이야기꾼","text":"'달빛이 질 때까지 딱 한 판. <short pause> 다음에는 꼭 이겨 오너라!'"},{"who":"이야기꾼","text":"날이 밝자 주막은 사라지고, 손에는 은빛 엽전만 남아 있었습니다."}],"ending":{"type":"기묘","title":"도깨비 씨름 한 판과 은빛 엽전","summary":"한 판 씨름의 값으로 받은 은빛 엽전. 주막은 새벽과 함께 사라졌다.","reflection":"도깨비의 시합은 이겨도 지는 것, 그게 사람을 웃게 만든다."},"dur":35.5},"end_twist":{"title":"욕심쟁이 이웃에게 넘어간 방망이","chapter":"종장","lines":[{"who":"이야기꾼","text":"욕심을 부린 그 순간, 방망이는 당신의 손을 빠져나가 이웃집 담장 너머로 휭 하고 날아가 버렸습니다."},{"who":"이야기꾼","text":"'아이고, 고맙다! <short pause> 이 방망이 내 것이로구나!'"},{"who":"이야기꾼","text":"알고 보니 이웃집 욕심쟁이가 도깨비로 변장해 주막을 차린 것이었습니다. 그는 방망이로 마을의 장작을 모두 빼앗아 갔고, 당신은 그저 눈만 멍하니 바라볼 수밖에 없었습니다."}],"ending":{"type":"반전","title":"욕심쟁이 이웃에게 넘어간 방망이","summary":"욕심이 부른 방망이 도난. 정체는 도깨비가 아닌 욕심쟁이 이웃이었다.","reflection":"남의 것을 탐내는 순간, 가장 큰 것을 잃는다."},"dur":29.9},"end_happy":{"title":"나눌수록 커지는 장작과 메밀묵","chapter":"종장","lines":[{"who":"이야기꾼","text":"당신은 방망이로 장작 한 짐을 만들고, 메밀묵 한 그릇을 청했습니다. '나와라 뚝딱!' 하고 외칠 때마다, 장작은 두 배로 불어났지요."},{"who":"이야기꾼","text":"도깨비들은 무릎을 치며 좋아했습니다. '사람이 나눌 줄 알면, 우리는 더 많이 만들지!'"},{"who":"이야기꾼","text":"새벽, 당신이 장작을 마을 노인네 집 앞에 내려놓자, 메밀묵 향기가 골목 끝까지 퍼졌습니다. 주막은 달빛 속에 스르르 사라졌습니다."}],"ending":{"type":"해피","title":"나눌수록 커지는 장작과 메밀묵","summary":"나눌수록 불어난 장작과 메밀묵. 도깨비들은 그 마음을 알아보았다.","reflection":"도깨비 방망이는 욕심에는 닫히고, 나눔에는 활짝 열린다."},"dur":30.9}},"totalSec":196.8,"tense":["c","end_twist"],"builtin":true,"availableLengths":["short"]},{"id":"secret-edict","title":"암행어사의 비밀 봉서","genre":"heroic","genreLabel":"⚔️ 설화·영웅담","genreName":"설화·영웅담","tagline":"섣달그믐 밤, 작은 고을에 숨겨진 밀서 한 통과 사라진 세금의 진실.","summary":"눈보라 치는 섣달그믐 밤, 낡은 도포를 입은 당신은 작은 고을에 다다랐다. 품 안에는 봉인이 굳게 닫힌 비밀 봉서 한 통이 있다.","voiceLabel":"2인 대화 · 남자 이야기꾼 + 차분한 남자","voices":["ko-kr-storyteller-1","ko-kr-assistant-5"],"speakers":{"이야기꾼":"ko-kr-storyteller-1","암행어사":"ko-kr-assistant-5"},"start":"intro","nodes":{"intro":{"title":"눈보라 치는 섣달그믐 밤","chapter":"제1장","lines":[{"who":"이야기꾼","text":"눈보라 치는 섣달그믐 밤, 당신은 낡은 도포를 입고 작은 고을에 다다랐습니다. 품 안에는 봉인이 굳게 닫힌 비밀 봉서 한 통."},{"who":"암행어사","text":"<sigh> 이 고을 현감이 세금을 열 배로 걷어 들였다는 상소가 있었다. <short pause> 오늘 밤, 증거를 내 손에 넣어야 한다."},{"who":"이야기꾼","text":"관아 쪽에서 쇠북 소리가 세 번 울렸습니다. 당신은 쓰러진 장승 옆에서 길을 골랐습니다."}],"choices":[{"text":"관아 정문으로 당당히 들어간다","next":"a"},{"text":"장터의 소문꾼을 찾아간다","next":"b"}],"dur":28.8},"a":{"title":"관아 정문과 동헌 잔치","chapter":"제2장","lines":[{"who":"이야기꾼","text":"문지기들이 창을 엇걸고 길을 막았지만, 당신의 낡은 도포와 기개에 한 걸음 물러섰습니다. 동헌 안에서는 현감이 잔치를 벌이고 있었습니다."},{"who":"암행어사","text":"<short pause> 너희 현감께 전해라. 밤길에 지친 선비가 말 한 필을 못 몰아 왔다고."},{"who":"이야기꾼","text":"현감은 술잔을 기울이며 웃었습니다. '거지 선비 하나가 어디서 감히!' 그 순간, 책상 위 꽃병 뒤에서 붉은 봉인이 스쳤습니다."}],"choices":[{"text":"동헌 마당에서 마패를 꺼낸다","next":"c"},{"text":"현감의 서재로 몰래 숨는다","next":"end_odd"}],"dur":30.2},"b":{"title":"장터의 소문꾼","chapter":"제2장","lines":[{"who":"이야기꾼","text":"장터엔 인적이 드물었지만, 함지박을 쓴 노파가 아직 불을 피우고 있었습니다. 당신이 은화 한 닢을 내밀자, 노파는 목소리를 낮췄습니다."},{"who":"이야기꾼","text":"'현감 어른이 밤마다 서재에 무엇을 숨기는지 아시오? <short pause> 세금 장부를 태운다고 했지만, 우리는 다 알고 있소.'"},{"who":"이야기꾼","text":"노파는 창고 쪽을 손가락으로 가리켰습니다. 그때 장터 어귀에서 횃불 행렬이 다가오고 있었습니다."}],"choices":[{"text":"서재로 숨어든다","next":"end_odd"},{"text":"백성들을 모아 증언을 받는다","next":"end_twist"}],"dur":27.3},"c":{"title":"동헌 마당의 마패","chapter":"제3장","lines":[{"who":"이야기꾼","text":"당신은 잔칫상 앞에 당당히 서서 품에서 마패를 꺼냈다. 달빛 아래 구리빛 마패가 번쩍이자, 잔칫집의 웃음소리가 일시에 멈췄다."},{"who":"암행어사","text":"어명을 받들어 이 고을을 살핀다. <short pause> 현감, 세금 장부와 창고 열쇠를 당장 내려놓아라!"},{"who":"이야기꾼","text":"현감의 얼굴이 흙빛으로 변했다. 그런데 서재 쪽에서 누군가 창문을 넘어 달아나는 소리가 들렸다."}],"choices":[{"text":"현감을 꿇어앉히고 창고를 연다","next":"end_happy"},{"text":"달아나는 그림자를 쫓는다","next":"end_twist"}],"dur":23.9},"end_odd":{"title":"사라진 봉서와 두 번째 밀서","chapter":"종장","lines":[{"who":"이야기꾼","text":"서재에 숨어든 당신은 책상 위 봉서를 집어 들었습니다. 그러나 봉인을 뜯어 보니 안은 비어 있었습니다."},{"who":"암행어사","text":"<short pause> ...분명히 여기 있어야 할 봉서가 왜 비어 있지?"},{"who":"이야기꾼","text":"그때 등 뒤에서 현감의 목소리가 들렸습니다. '찾으시는 봉서는 이미 다른 봉서로 바꾸어 두었습니다.' 돌아보니 그가 손에 든 봉서에는 어명이 아닌, 당신의 이름이 적혀 있었습니다. <short pause> 밀서는 처음부터 당신을 부르는 함정이었습니다."}],"ending":{"type":"기묘","title":"사라진 봉서와 두 번째 밀서","summary":"빈 봉서, 그리고 당신의 이름이 적힌 두 번째 밀서. 함정은 처음부터 당신을 향해 있었다.","reflection":"의심은 칼보다 날카롭다. 밀서를 의심하던 그 순간, 밀서는 이미 당신을 겨눴다."},"dur":30.4},"end_twist":{"title":"백성들의 증언이 바꾼 진짜 진실","chapter":"종장","lines":[{"who":"이야기꾼","text":"당신이 백성들의 증언을 받아 적자, 마을 사람들이 하나둘 모여들었습니다. '현감은 세금을 훔친 게 아니오. <short pause> 굶주린 우리에게 몰래 쌀을 나눠 주었소.'"},{"who":"암행어사","text":"...내가 받은 상소와 정반대군. 그렇다면 세금을 가로챈 자는 따로 있다."},{"who":"이야기꾼","text":"추적 끝에 드러난 것은, 관아 서리와 장터의 큰 상인이 결탁해 현감의 이름으로 세금을 착복한 사실이었습니다. 당신은 현감을 잡는 대신, 그날 밤 서리와 상인을 쇠사슬에 묶었습니다."}],"ending":{"type":"반전","title":"백성들의 증언이 바꾼 진짜 진실","summary":"현감은 도둑이 아니었다. 백성들의 증언이 가리킨 진짜 도둑은 관아 서리와 큰 상인이었다.","reflection":"진실은 높은 곳이 아니라, 가장 낮은 목소리 속에 숨어 있다."},"dur":31.9},"end_happy":{"title":"마패가 울려 퍼진 동헌 마당","chapter":"종장","lines":[{"who":"이야기꾼","text":"창고 문이 열리자, 안에는 등에 '구휼미'라 적힌 쌀가마가 산처럼 쌓여 있었습니다. 현감은 무릎을 꿇고 눈물을 쏟았습니다."},{"who":"암행어사","text":"세금을 나눠 준 일은 내 어명으로 다시 살피겠다. <short pause> 그러나 장부를 속인 죄는 면할 수 없다. 백성 앞에서 직접 말하라."},{"who":"이야기꾼","text":"새벽 종이 울리고, 동헌 마당에 백성들이 모여들었다. 마패가 울려 퍼지는 가운데, 당신은 그 고을에 진짜 새벽을 불러들였습니다."}],"ending":{"type":"해피","title":"마패가 울려 퍼진 동헌 마당","summary":"마패가 울리고, 구휼미 가마가 세상에 드러났다. 고을에 진짜 새벽이 밝았다.","reflection":"권세는 사람을 꿇리지만, 바른 증거는 사람을 일으켜 세운다."},"dur":30.0}},"totalSec":202.5,"tense":["c","end_odd","end_twist"],"builtin":true,"availableLengths":["short"]}];
+  var STORIES = [];
   STORIES.forEach(function (s) { if (!Array.isArray(s.availableLengths) || !s.availableLengths.length) s.availableLengths = ['short']; });
   var GENRES = {
     horror: { label: '🌙 전설의 고향', name: '전설의 고향', seal: '🌙' },
@@ -1662,78 +1644,7 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
   var LENGTH_ORDER = ['short', 'medium', 'long', 'epic'];
   var FS_EMOJI = { '해피': '🎉', '기묘': '🌀', '반전': '⚡' };
   /* ---------- 원작(canon) 메타데이터 — 원작 대표 루트 · 갈림길 힌트 · 대표 풀버전 루트 ---------- */
-  var CANON_META = {
-    'fox-sister': {
-      kind: '전래 설화 흐름',
-      canonPath: ['intro', 'a', 'c', 'end_happy'],
-      routes: {
-        '해피': ['intro', 'a', 'c', 'end_happy'],
-        '기묘': ['intro', 'a', 'end_odd'],
-        '반전': ['intro', 'b', 'end_twist']
-      },
-      hints: {
-        intro: '전래의 여우 누이 이야기에서 밤길에 부르는 누이는 이미 여우가 바꿔 놓은 목소리예요. 원작에서는 그 손을 잡아 따라갑니다.',
-        a: '장승 앞에 켜진 붉은 촛불은 여우가 사람을 홀리는 길잡이 불이에요. 원작에서는 촛불을 꺼 버리고 누이와 빈집으로 갑니다.',
-        b: '원작의 주인공은 뒤따라오는 누이를 끝내 돌아보지 않고 고무신도 줍지 않았어요. 이 갈림길은 원작과 다른 길이에요.',
-        c: '여우 누이 이야기에서 여우는 따뜻한 불과 첫닭 울음에 물러갑니다. 원작에서는 아궁이에 불을 지펴 새벽을 맞이해요.'
-      }
-    },
-    'goblin-tavern': {
-      kind: '전래 민담 흐름',
-      canonPath: ['intro', 'a', 'c', 'end_happy'],
-      routes: {
-        '해피': ['intro', 'a', 'c', 'end_happy'],
-        '기묘': ['intro', 'a', 'end_odd'],
-        '반전': ['intro', 'b', 'end_twist']
-      },
-      hints: {
-        intro: '원작의 주인공은 산모퉁이 주막 문을 자신 있게 밀고 들어가 도깨비들과 한 판 겨룹니다. 숨는 쪽은 다른 이야기예요.',
-        a: '도깨비들은 씨름을 좋아해요. 원작에서는 방망이를 슬쩍 집어 들지 않고, 도깨비 씨름에 정정당당하게 나섭니다.',
-        b: '원작의 주인공은 마구간에 숨기보다 주막 안으로 들어가 도깨비들과 얼굴을 마주했어요. 도깨비에게 장작을 바치는 건 다른 선택이에요.',
-        c: '씨름을 이겨 얻은 요술 방망이로, 원작에서는 마을 사람들과 나눌 장작과 메밀묵을 만들어요. 욕심을 내면 방망이는 발끝에서 도망가고요.'
-      }
-    },
-    'secret-edict': {
-      kind: '대표 흐름',
-      canonPath: ['intro', 'a', 'c', 'end_happy'],
-      routes: {
-        '해피': ['intro', 'a', 'c', 'end_happy'],
-        '기묘': ['intro', 'a', 'end_odd'],
-        '반전': ['intro', 'b', 'end_twist']
-      },
-      hints: {
-        intro: '이 이야기의 대표 흐름에서 암행어사는 장터 소문보다 관아 정문으로 당당히 들어갑니다. 소문을 좇는 길은 다른 갈래예요.',
-        a: '대표 흐름에서는 숨지 않고 동헌 마당에 나아가 품에서 마패를 꺼내지요. 서재로 몰래 숨으면 함정에 빠져요.',
-        b: '대표 흐름은 관아 정문 쪽이에요. 장터의 소문꾼을 찾았다면, 대표 흐름에 가장 가까운 다음 수는 백성들의 증언을 모으는 길이랍니다.',
-        c: '마패를 꺼내 보인 뒤에는 현감을 꿇어앉히고 창고를 여는 것이 대표 흐름이에요. 달아나는 그림자를 쫓으면 다른 반전이 기다리고요.'
-      }
-    },
-    'jopsal-chonggak': {
-      kind: '전래 설화 흐름',
-      canonPath: ['intro', 'magpie', 'field', 'mill', 'bandit', 'ambush', 'rich', 'charity', 'end_happy'],
-      routes: {
-        '해피': ['intro', 'magpie', 'field', 'mill', 'bandit', 'ambush', 'rich', 'charity', 'end_happy'],
-        '기묘': ['intro', 'magpie', 'field', 'mill', 'bandit', 'ambush', 'moon', 'end_odd'],
-        '반전': ['intro', 'market', 'stall', 'barn', 'enemy', 'court', 'end_twist']
-      },
-      hints: {
-        intro: '원작의 총각은 쥔 좁쌀만큼 마음도 넉넉했어요. 장터로 달려가기 전에 까치 우는 산모퉁이를 먼저 살펴봅니다.',
-        market: '원작에서는 까치를 먼저 살리고 씨앗을 받아 밭에 심었어요. 장터에 들렀다면 까치 우는 산모퉁이로 되돌아가는 길이 원작과 가깝습니다.',
-        magpie: '까치는 고마움으로 좁쌀 씨앗 한 줌을 주었지요. 원작에서는 그 씨앗을 들고 장터가 아니라 밭으로 가서 뿌립니다.',
-        stall: '원작에서는 닭과 달걀, 씨앗 자루를 얻은 뒤에도 씨앗을 밭에 심었어요. 장사가 불어난 뒤에도 씨앗은 밭으로 가는 것이 원작의 흐름입니다.',
-        field: '풍년 든 좁쌀은 원작에서 방앗간에 찧어 떡과 엿으로 팔려 장사 밑천이 됩니다. 창고를 먼저 키우기보다 방앗간으로 향하지요.',
-        mill: '원작의 총각은 번 돈으로 쌀을 더 사들이기보다, 좁쌀을 싣고 고갯길로 나서 산적과 지혜를 겨룹니다.',
-        barn: '원작의 총각은 창고를 키우는 대신 고갯길 산적을 지혜로 이겼어요. 창고가 커졌다면 산적이 있는 고갯길로 나서는 것이 원작의 흐름입니다.',
-        bandit: '원작에서는 산적 두목과 수수께끼로 지혜를 겨루어, 오히려 밀서를 받아 듭니다. 칼보다 말 한마디가 통하는 길이지요.',
-        enemy: '원수 박 첨지의 함정에 빠졌을 때, 원작의 총각은 장부를 들고 관아로 나아가 송사로 지혜를 겨룹니다.',
-        ambush: '두목에게 이겨 밀서를 받아 든 총각은 재물을 쌓아 두기보다 가난한 이웃을 먼저 떠올렸어요. 원작에서는 큰 창고를 열어 나눕니다.',
-        court: '송사가 뒤집히자 원작의 총각은 원수의 창고를 가로채지 않고, 창고에서 발견한 낡은 좁쌀 자루의 내력을 살폈어요. 그 안에 아버지의 이야기가 숨어 있지요.',
-        rich: '만석꾼이 된 원작의 총각은 창고 문을 활짝 열어 가난한 이웃과 좁쌀을 나누기 시작합니다. 까치에게 은혜를 갚는 길은 그 뒤 달빛 아래에서 이어져요.',
-        moon: '달빛 아래 까치는 어머니의 말을 전했지요. 원작에서는 그 말을 가슴에 새기고 이웃 곁으로 돌아와 해마다 나누는 길을 걸어요.',
-        charity: '원작에서는 이름표를 떼어 내고, 해마다 가을이면 창고 문을 열어 이웃과 나눕니다. 이름표의 내력을 캐는 것은 이 이야기만의 반전이에요.'
-      }
-    }
-  };
+  var CANON_META = {};
 
   var CATALOG_CATS = [
     { id: 'all', label: '전체', count: 36 },
@@ -1783,6 +1694,285 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     { id: 'kim-yusin', title: '김유신의 맹세', genre: 'heroic', voice: 'man', summary: '어린 유신은 예언을 남긴 할아버지와 아버지의 뜻을 이어받아 검을 들고 무술을 닦는다. 세 화랑과 맹세를 다지고 삼국 통일의 주역이 된다.' }
   ];
   var catalogFilter = 'all', catalogQuery = '';
+
+  /* ---------- 📚 통합 도서관 (단독 앱 bookshelf 모드) ---------- */
+  var BOOKSHELF = !!(typeof window !== 'undefined' && window.__MOONLIGHT_BOOKSHELF__);
+  var SW_CACHE_NAME = (typeof window !== 'undefined' && window.__MOONLIGHT_SW_CACHE__) || 'pwa-moonlight-v1.1.0-20261225';
+  var bookIndexDoc = null;
+  var BOOK_META = {};
+  var indexState = { loaded: !BOOKSHELF, error: false, loading: null };
+  var bookLoadPromises = {};
+  var bookLoadState = {};
+  var offlineMap = {};
+  var offlineBusy = {};
+  var LIB_FILTER_LABELS = { all: '전체', complete: '완성(바로 듣기)', progress: '이어 듣기' };
+  var STORY_SIZES = {"fox-sister":1754640,"goblin-tavern":1849982,"secret-edict":1835266,"jopsal-chonggak":7528968};
+  function storySizeBytes(s) { return (s && Number(s.sizeBytes)) || (s && STORY_SIZES[s.id]) || 0; }
+  function libraryFilterLabel(id) {
+    if (id === 'complete') return BOOKSHELF ? '완성(바로 듣기)' : '완성';
+    return LIB_FILTER_LABELS[id] || id;
+  }
+  function fmtSizeMB(bytes) {
+    var n = Number(bytes) || 0; if (n <= 0) return '';
+    if (n >= 1048576) return (Math.round(n / 104857.6) / 10) + 'MB';
+    return Math.max(1, Math.round(n / 1024)) + 'KB';
+  }
+  function bookAssetList(storyId) {
+    var m = BOOK_META[storyId]; if (!m) return [];
+    var out = [];
+    (m.audio || []).forEach(function (u) { out.push(u); });
+    (m.images || []).forEach(function (u) { out.push(u); });
+    out.push(m.book || ('books/' + storyId + '.json'));
+    return out;
+  }
+  function absBookUrl(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
+  function bookMetaToShell(m) {
+    var g = GENRES[m.genre] ? m.genre : 'ai';
+    var ch = (m.chapters && typeof m.chapters === 'object') ? m.chapters : {};
+    var endings = Array.isArray(m.endings) ? m.endings.map(function (e) {
+      return { type: String(e.type || ''), nodeId: String(e.nodeId || ''), title: String(e.title || ''), summary: String(e.summary || '') };
+    }) : [];
+    endings.sort(function (a, b) {
+      var ia = ENDING_ORDER.indexOf(a.type), ib = ENDING_ORDER.indexOf(b.type);
+      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+      return ia - ib;
+    });
+    return {
+      id: String(m.id), title: String(m.title || ''), genre: g, genreLabel: GENRES[g].label, genreName: GENRES[g].name,
+      tagline: String(m.tagline || m.summary || ''), summary: String(m.summary || m.tagline || ''),
+      voiceLabel: String(m.voiceLabel || ''), voices: Array.isArray(m.voices) ? m.voices.slice() : [],
+      speakers: (m.speakers && typeof m.speakers === 'object') ? m.speakers : {},
+      start: String(m.start || 'intro'), nodes: {}, totalSec: Number(m.durationSec || m.totalSec) || 0,
+      tense: Array.isArray(m.tense) ? m.tense.slice() : [], builtin: m.builtin !== false,
+      catalogId: m.catalogId ? String(m.catalogId) : '', availableLengths: pickLengths(m),
+      length: LENGTH_TIERS[m.length] ? m.length : '', voice: VOICES[m.voice] ? m.voice : '',
+      scenes: Number(m.scenes) || Object.keys(ch).length, sizeBytes: Number(m.sizeBytes) || 0,
+      coverImage: String(m.coverImage || ''), status: String(m.status || 'complete'),
+      chapters: ch, endingList: endings, canonInfo: m.canonInfo || null,
+      _shell: true, _loaded: false
+    };
+  }
+  function nodeMetaOf(story, nodeId) {
+    if (!story) return null;
+    if (story.nodes && story.nodes[nodeId]) return story.nodes[nodeId];
+    if (story.chapters && story.chapters[nodeId]) return story.chapters[nodeId];
+    return null;
+  }
+  function isBookInProgress(story) {
+    if (!story) return false;
+    var prog = state.progress[story.id];
+    if (!prog || !prog.nodeId) return false;
+    var nm = nodeMetaOf(story, prog.nodeId);
+    if (!nm) return false;
+    return !nm.ending;
+  }
+  function isBookComplete(story) {
+    if (!story) return false;
+    if (story._shell && !story._loaded) return story.status === 'complete';
+    return !!(story.nodes && Object.keys(story.nodes).length);
+  }
+  function storyScenes(story) {
+    if (!story) return 0;
+    if (story.scenes) return story.scenes;
+    return story.nodes ? Object.keys(story.nodes).length : 0;
+  }
+  function loadBookIndex(force) {
+    if (!BOOKSHELF) { indexState.loaded = true; return Promise.resolve(null); }
+    if (indexState.loading) return indexState.loading;
+    if (indexState.loaded && !force) return Promise.resolve(bookIndexDoc);
+    indexState.loading = fetch('books/index.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+        return res.json();
+      })
+      .then(function (doc) {
+        bookIndexDoc = doc || {};
+        BOOK_META = {};
+        var shells = [];
+        (bookIndexDoc.books || []).forEach(function (m) {
+          if (!m || !m.id) return;
+          BOOK_META[m.id] = m;
+          shells.push(bookMetaToShell(m));
+        });
+        STORIES = shells;
+        indexState.loaded = true; indexState.error = false; indexState.loading = null;
+        refreshDynamic();
+        syncOpeningStats();
+        if (!$('#app').classList.contains('hidden')) renderTab(state.tab || 'library');
+        return bookIndexDoc;
+      })
+      .catch(function (err) {
+        indexState.loading = null; indexState.error = true;
+        if (!$('#app').classList.contains('hidden')) renderLibrary();
+        return null;
+      });
+    return indexState.loading;
+  }
+  function ensureBook(storyId) {
+    var s = findStory(storyId);
+    if (!s) return Promise.resolve(null);
+    if (!BOOKSHELF || s._loaded !== false) return Promise.resolve(s);
+    if (bookLoadPromises[storyId]) return bookLoadPromises[storyId];
+    var meta = BOOK_META[storyId] || {};
+    var url = meta.book || ('books/' + storyId + '.json');
+    bookLoadState[storyId] = 'loading';
+    bookLoadPromises[storyId] = fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+        return res.json();
+      })
+      .then(function (raw) {
+        var loaded = normalizeStory(raw);
+        if (!loaded) throw new Error('invalid book');
+        // 껍데기(메타데이터) 이야기 객체에 본문을 채워 넣는다 — 화면이 들고 있는 객체 참조를 그대로 유지.
+        s.nodes = loaded.nodes; s.start = loaded.start || s.start;
+        s.tense = (loaded.tense && loaded.tense.length) ? loaded.tense : s.tense;
+        s.totalSec = loaded.totalSec || s.totalSec;
+        s.title = loaded.title || s.title; s.summary = loaded.summary || s.summary; s.tagline = loaded.tagline || s.tagline;
+        s.genre = loaded.genre; s.genreLabel = loaded.genreLabel; s.genreName = loaded.genreName;
+        s.speakers = loaded.speakers || s.speakers; s.voiceLabel = loaded.voiceLabel || s.voiceLabel;
+        if (Array.isArray(raw.voices) && raw.voices.length) s.voices = raw.voices.slice();
+        if (loaded.availableLengths && loaded.availableLengths.length) s.availableLengths = loaded.availableLengths.slice();
+        if (loaded.length) s.length = loaded.length;
+        if (loaded.voice) s.voice = loaded.voice;
+        if (loaded.catalogId) s.catalogId = loaded.catalogId;
+        if (raw.builtin === false) s.builtin = false;
+        if (raw.canon && typeof raw.canon === 'object') CANON_META[s.id] = raw.canon;
+        s.scenes = Object.keys(s.nodes).length;
+        s._loaded = true; s._shell = false; s.endingList = null; s.chapters = null;
+        bookLoadState[storyId] = 'loaded';
+        try { syncLegacyRoutesFor(s); } catch (e) {}
+        return s;
+      })
+      .catch(function (err) {
+        bookLoadState[storyId] = 'error'; bookLoadPromises[storyId] = null;
+        showToast('📕 책을 불러오지 못했어요 · 인터넷을 확인해 주세요');
+        throw err;
+      });
+    return bookLoadPromises[storyId];
+  }
+  function withStory(storyId, cb) {
+    var s = findStory(storyId);
+    if (!s) { showToast('이야기를 찾을 수 없어요'); return; }
+    if (!BOOKSHELF || s._loaded !== false) { cb(s); return; }
+    if (bookLoadState[storyId] !== 'loading') showToast('📖 책을 펼치는 중…');
+    ensureBook(storyId).then(function (st) { if (st) cb(st); }).catch(function () {});
+  }
+  /* ---------- 책별 오프라인 저장 (Cache Storage) ---------- */
+  function withBookCache(fn) {
+    if (!window.caches) return Promise.reject(new Error('no caches'));
+    return caches.open(SW_CACHE_NAME).then(fn);
+  }
+  function isBookSaved(storyId) {
+    if (!BOOKSHELF) return Promise.resolve(false);
+    var assets = bookAssetList(storyId);
+    if (!assets.length) return Promise.resolve(false);
+    return withBookCache(function (cache) {
+      var chain = Promise.resolve(true);
+      assets.forEach(function (rel) {
+        chain = chain.then(function (ok) {
+          if (!ok) return false;
+          return cache.match(absBookUrl(rel)).then(function (hit) { return !!hit; });
+        });
+      });
+      return chain;
+    }).catch(function () { return false; });
+  }
+  function refreshOfflineStates() {
+    if (!BOOKSHELF) return Promise.resolve();
+    var stories = getAllStories();
+    return Promise.all(stories.map(function (s) {
+      return isBookSaved(s.id).then(function (ok) {
+        if (!offlineBusy[s.id]) offlineMap[s.id] = ok;
+        applyOfflineBadge(s.id, !!offlineMap[s.id]);
+      });
+    }));
+  }
+  function offlineNoteText(storyId) {
+    var s = findStory(storyId); var sz = s ? fmtSizeMB(storySizeBytes(s)) : '';
+    return '받은 책만 인터넷 없이 재생' + (sz ? ' · ' + sz : '');
+  }
+  function applyOfflineBadge(storyId, saved) {
+    var card = $('.story-card[data-story="' + storyId + '"]'); if (!card) return;
+    var chip = card.querySelector('[data-off-chip]');
+    if (chip) {
+      chip.classList.toggle('saved', saved);
+      chip.textContent = saved ? '📥 저장됨' : '☁️ 열 때 불러옴';
+    }
+    var btn = card.querySelector('.sc-off-btn');
+    if (btn && !offlineBusy[storyId] && !btn.disabled) {
+      btn.setAttribute('data-act', saved ? 'book-clear-cache' : 'book-download');
+      btn.textContent = saved ? '🧹 저장 비우기' : '📥 미리 받기';
+    }
+    var note = card.querySelector('.sc-off-note');
+    if (note && !offlineBusy[storyId]) note.textContent = saved ? '인터넷 없이 바로 들을 수 있어요' : offlineNoteText(storyId);
+  }
+  function setOfflineProgressUI(storyId) {
+    var card = $('.story-card[data-story="' + storyId + '"]'); if (!card) return;
+    var row = card.querySelector('.sc-offline'); if (!row) return;
+    var busy = offlineBusy[storyId];
+    var prog = row.querySelector('.sc-off-progress'), btn = row.querySelector('.sc-off-btn'), note = row.querySelector('.sc-off-note');
+    if (busy) {
+      if (prog) prog.classList.remove('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 저장 중…'; }
+      var pct = busy.total ? Math.round(busy.done / busy.total * 100) : 0;
+      var fill = row.querySelector('.sc-off-fill'); if (fill) fill.style.width = pct + '%';
+      var txt = row.querySelector('.sc-off-text'); if (txt) txt.textContent = busy.done + '/' + busy.total + ' · ' + pct + '%';
+      if (note) note.textContent = '책·음성·삽화를 폰에 저장하는 중';
+    } else {
+      if (prog) prog.classList.add('hidden');
+      if (btn) btn.disabled = false;
+      applyOfflineBadge(storyId, !!offlineMap[storyId]);
+    }
+  }
+  function downloadBook(storyId) {
+    if (!BOOKSHELF || offlineBusy[storyId]) return;
+    var s = findStory(storyId); if (!s) return;
+    var assets = bookAssetList(storyId);
+    if (!assets.length) { showToast('저장할 책 파일을 찾지 못했어요'); return; }
+    offlineBusy[storyId] = { done: 0, total: assets.length };
+    setOfflineProgressUI(storyId);
+    withBookCache(function (cache) {
+      var chain = Promise.resolve();
+      assets.forEach(function (rel) {
+        chain = chain.then(function () {
+          var url = absBookUrl(rel);
+          return cache.match(url).then(function (hit) {
+            if (hit) return null;
+            return fetch(url, { cache: 'no-store' }).then(function (res) {
+              if (!res || !res.ok || res.status !== 200) throw new Error('HTTP ' + (res && res.status));
+              return cache.put(url, res.clone());
+            });
+          }).then(function () {
+            offlineBusy[storyId].done++;
+            setOfflineProgressUI(storyId);
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      offlineBusy[storyId] = null; offlineMap[storyId] = true;
+      renderLibrary();
+      var sz = fmtSizeMB(storySizeBytes(s));
+      showToast('📥 「' + s.title + '」을(를) 폰에 저장했어요' + (sz ? ' · ' + sz : ''));
+    }).catch(function (err) {
+      offlineBusy[storyId] = null;
+      renderLibrary();
+      showToast('📥 저장을 마치지 못했어요 · 인터넷을 확인해 주세요');
+    });
+  }
+  function clearBookCache(storyId) {
+    if (!BOOKSHELF || offlineBusy[storyId]) return;
+    var s = findStory(storyId); if (!s) return;
+    var assets = bookAssetList(storyId);
+    withBookCache(function (cache) {
+      return Promise.all(assets.map(function (rel) { return cache.delete(absBookUrl(rel)); }));
+    }).then(function () {
+      offlineMap[storyId] = false;
+      renderLibrary();
+      showToast('🧹 「' + s.title + '」 저장을 비웠어요 · 진행 기록과 엔딩은 그대로예요');
+    }).catch(function () { showToast('저장을 비우지 못했어요'); });
+  }
 
   /* ---------- 작은 도구 ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -1986,6 +2176,18 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
   function getAllStories() { refreshDynamic(); return STORIES.concat(dynamicStories); }
   function storyEndings(story) {
     var list = [];
+    if (story && story._shell && !story._loaded) {
+      (story.endingList || []).forEach(function (e) {
+        if (!e || !e.type) return;
+        list.push({ type: e.type, nodeId: e.nodeId, title: e.title || '', summary: e.summary || '', reflection: e.reflection || '' });
+      });
+      list.sort(function (a, b) {
+        var ia = ENDING_ORDER.indexOf(a.type), ib = ENDING_ORDER.indexOf(b.type);
+        if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+        return ia - ib;
+      });
+      return list;
+    }
     Object.keys(story.nodes).forEach(function (k) {
       var n = story.nodes[k];
       if (n.ending) list.push({ type: n.ending.type, nodeId: k, title: n.ending.title || n.title, summary: n.ending.summary || '', reflection: n.ending.reflection || '' });
@@ -2127,34 +2329,37 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     var u = unlockedMap(story.id);
     return !!(u && route.type && u[route.type]);
   }
-  function syncLegacyRoutes() {
-    var all = getAllStories(); var changed = false;
-    all.forEach(function (story) {
-      var u = state.unlocked[story.id]; if (!u) return;
-      var arr = completedRoutesFor(story.id);
-      Object.keys(u).forEach(function (type) {
-        var has = arr.some(function (r) { return r && r.source === 'play' && r.endingType === type; });
-        if (has) return;
-        var e = null; storyEndings(story).forEach(function (x) { if (x.type === type) e = x; });
-        if (!e) return;
-        var meta = getCanonMeta(story.id);
-        var r = null;
-        if (meta && meta.routes && Array.isArray(meta.routes[type])) r = routeFromNodeIds(story, meta.routes[type]);
-        if (!r) r = findRouteTo(story, e.nodeId);
-        if (!r) return;
-        var choices = canonJourney(story, r.path);
-        var allCanon = choices.every(function (c) { return c.isCanon; });
-        var canonEnd = getCanonEndingNodeId(story);
-        arr.push({
-          id: 'legacy-' + story.id + '-' + type, nodeIds: r.path.slice(), choices: choices,
-          endingNodeId: e.nodeId, endingType: type, endingTitle: e.title || '',
-          at: (u[type] && u[type].at) || new Date().toISOString(),
-          isCanonRoute: !!(canonEnd && e.nodeId === canonEnd && allCanon), source: 'legacy'
-        });
-        changed = true;
+  function syncLegacyRoutesFor(story) {
+    if (!story || !story.nodes || !Object.keys(story.nodes).length) return false;
+    var changed = false;
+    var u = state.unlocked[story.id]; if (!u) return false;
+    var arr = completedRoutesFor(story.id);
+    Object.keys(u).forEach(function (type) {
+      var has = arr.some(function (r) { return r && r.endingType === type; });
+      if (has) return;
+      var e = null; storyEndings(story).forEach(function (x) { if (x.type === type) e = x; });
+      if (!e) return;
+      var meta = getCanonMeta(story.id);
+      var r = null;
+      if (meta && meta.routes && Array.isArray(meta.routes[type])) r = routeFromNodeIds(story, meta.routes[type]);
+      if (!r) r = findRouteTo(story, e.nodeId);
+      if (!r) return;
+      var choices = canonJourney(story, r.path);
+      var allCanon = choices.every(function (c) { return c.isCanon; });
+      var canonEnd = getCanonEndingNodeId(story);
+      arr.push({
+        id: 'legacy-' + story.id + '-' + type, nodeIds: r.path.slice(), choices: choices,
+        endingNodeId: e.nodeId, endingType: type, endingTitle: e.title || '',
+        at: (u[type] && u[type].at) || new Date().toISOString(),
+        isCanonRoute: !!(canonEnd && e.nodeId === canonEnd && allCanon), source: 'legacy'
       });
+      changed = true;
     });
     if (changed) saveState();
+    return changed;
+  }
+  function syncLegacyRoutes() {
+    getAllStories().forEach(function (story) { syncLegacyRoutesFor(story); });
   }
   function buildCompareInfo(story, rec, node, ending) {
     var meta = getCanonMeta(story.id); var canonEndId = getCanonEndingNodeId(story);
@@ -3218,8 +3423,10 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     return out;
   }
   function enterStory(storyId, restart) {
-    var story = findStory(storyId);
-    if (!story) { showToast('이야기를 찾을 수 없어요'); return; }
+    withStory(storyId, function (story) { enterStoryNow(story, restart); });
+  }
+  function enterStoryNow(story, restart) {
+    var storyId = story.id;
     var prog = state.progress[storyId];
     var startId = story.start, resumePath = null;
     if (restart) { delete state.progress[storyId]; saveState(); }
@@ -3547,13 +3754,15 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     return { storyId: storyId, nodeId: nodeId, pathIds: pathIds, journey: journey, via: via };
   }
   function openBranchModal(storyId, nodeId, routeId) {
-    var story = findStory(storyId); if (!story) { showToast('이야기를 찾을 수 없어요'); return; }
+    withStory(storyId, function (story) { openBranchModalNow(story, nodeId, routeId); });
+  }
+  function openBranchModalNow(story, nodeId, routeId) {
     var node = story.nodes[nodeId]; if (!node) { showToast('갈림길을 찾을 수 없어요'); return; }
-    var ctx = buildBranchCtx(storyId, nodeId, routeId);
+    var ctx = buildBranchCtx(story.id, nodeId, routeId);
     if (!ctx) { showToast('갈림길을 준비하지 못했어요'); return; }
     branchCtx = ctx;
     var n = ctx.pathIds.length;
-    var meta = getCanonMeta(storyId);
+    var meta = getCanonMeta(story.id);
     var isCanonNode = !!(meta && meta.canonPath && meta.canonPath.indexOf(nodeId) >= 0);
     var viaLabel = ctx.via + (isCanonNode ? ' · 원작 루트 위의 갈림길' : '');
     var body =
@@ -3597,9 +3806,10 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     }
   }
   function startBranchAt(ctx, mode) {
-    var story = findStory(ctx.storyId); if (!story) { showToast('이야기를 찾을 수 없어요'); return; }
-    if (!story.nodes[ctx.nodeId]) { showToast('갈림길을 찾을 수 없어요'); return; }
-    openReaderWithRoute(story, ctx.pathIds, ctx.journey, ctx.nodeId, mode);
+    withStory(ctx.storyId, function (story) {
+      if (!story.nodes[ctx.nodeId]) { showToast('갈림길을 찾을 수 없어요'); return; }
+      openReaderWithRoute(story, ctx.pathIds, ctx.journey, ctx.nodeId, mode);
+    });
   }
 
   /* ---------- 풀버전 이어 듣기 ---------- */
@@ -3742,8 +3952,9 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     return pick;
   }
   function openFullStory(storyId, prefType, customRoute) {
-    var story = findStory(storyId);
-    if (!story) { showToast('이야기를 찾을 수 없어요'); return; }
+    withStory(storyId, function (story) { openFullStoryNow(story, prefType, customRoute); });
+  }
+  function openFullStoryNow(story, prefType, customRoute) {
     var routes = buildFullRoutes(story);
     var pick = null;
     var cpath = customRoute ? (customRoute.path || customRoute.nodeIds) : null;
@@ -3984,55 +4195,102 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
   /* ---------- 탭 · 렌더 ---------- */
   function storyCardHTML(s) {
     var g = GENRES[s.genre] || GENRES.ai;
-    var ends = storyEndings(s); var u = unlockedCount(s); var prog = state.progress[s.id];
+    var ends = storyEndings(s); var u = unlockedCount(s);
     var speakers = Object.keys(s.speakers || {}).length;
     var metaVoice = speakers > 1 ? '🎙 2인 대화' : '🎙 1인 서술';
+    var scenes = storyScenes(s);
     var dur = s.totalSec ? ('⏱ 약 ' + fmtMin(s.totalSec)) : '';
-    var lenNames = getStoryLengths(s).map(function (l) { return LENGTH_TIERS[l].name; }).join(' · ');
-    var lenChip = '<span class="sc-chip sc-len">📏 ' + esc(lenNames) + '</span>';
-    var readyChip = '<span class="sc-chip sc-ready">🟢 지금 재생 가능</span>';
-    var inProg = !!(prog && s.nodes[prog.nodeId] && !s.nodes[prog.nodeId].ending);
+    var sizeTxt = fmtSizeMB(storySizeBytes(s));
+    var inProg = isBookInProgress(s);
+    var prog = state.progress[s.id];
+    var pnode = inProg ? nodeMetaOf(s, prog.nodeId) : null;
     var primary = inProg ? '▶ 이어서 보기' : (u > 0 ? '▶ 다시 읽기' : '▶ 이야기 시작');
     var progResumeSec = inProg ? narrowResumeSec(prog.resumeAudioSec) : 0;
-    var progNote = inProg ? ('<div class="sc-progress">📖 <b>' + esc(s.nodes[prog.nodeId].chapter) + ' ' + esc(s.nodes[prog.nodeId].title) + '</b>에서 멈췄어요' +
+    var progNote = (inProg && pnode) ? ('<div class="sc-progress">📖 <b>' + esc(pnode.chapter) + ' ' + esc(pnode.title) + '</b>에서 멈췄어요' +
       (progResumeSec > 0 ? ' · <span class="sc-resume">' + esc(resumeCardText(progResumeSec)) + '</span>' : '') + '</div>') : '';
     var restartBtn = inProg ? ('<button type="button" class="sc-secondary" data-act="restart-story" data-story="' + esc(s.id) + '">↺ 처음부터</button>') : '';
     var routeNote = '';
-    if (getCanonMeta(s.id)) {
+    var othersOpen = 0, othersTotal = 0;
+    if (getCanonMeta(s.id) && s.nodes && Object.keys(s.nodes).length) {
       var fr = buildFullRoutes(s);
       var others = fr.filter(function (r) { return !r.canon && !r.custom; });
-      var openO = others.filter(function (r) { return r.unlocked; }).length;
-      routeNote = '<div class="sc-route-note">📜 원작 루트 열림 · 🔀 다른 선택 루트 ' + openO + '/' + others.length + ' 열림</div>';
+      othersOpen = others.filter(function (r) { return r.unlocked; }).length; othersTotal = others.length;
+    } else if (s.canonInfo && s.canonInfo.otherTypes) {
+      othersTotal = s.canonInfo.otherTypes.length;
+      var un = unlockedMap(s.id) || {};
+      s.canonInfo.otherTypes.forEach(function (t) { if (un[t]) othersOpen++; });
     }
-    var coverSrc = storyImageSrc(s.id, s.start || 'intro');
+    if (othersTotal > 0) routeNote = '<div class="sc-route-note">📜 원작 루트 열림 · 🔀 다른 선택 루트 ' + othersOpen + '/' + othersTotal + ' 열림</div>';
+    var coverSrc = s.coverImage || storyImageSrc(s.id, s.start || 'intro');
     var coverHtml = '<div class="sc-cover"><img src="' + esc(coverSrc) + '" alt="" loading="lazy" decoding="async"></div>';
-    return '<article class="story-card" data-story="' + esc(s.id) + '" data-genre="' + esc(s.genre) + '">' +
+    var chips = '<span class="sc-chip sc-scenes">🎬 ' + scenes + '장면</span>' +
+      '<span class="sc-chip">' + metaVoice + '</span>' +
+      (dur ? '<span class="sc-chip sc-dur">' + dur + '</span>' : '') +
+      (sizeTxt ? '<span class="sc-chip sc-size">💾 ' + sizeTxt + '</span>' : '') +
+      '<span class="sc-chip sc-ends">🏆 ' + u + '/' + ends.length + ' 엔딩</span>';
+    var offChip;
+    if (BOOKSHELF) {
+      var saved = !!offlineMap[s.id];
+      offChip = '<span class="sc-chip sc-off' + (saved ? ' saved' : '') + '" data-off-chip>' + (saved ? '📥 저장됨' : '☁️ 열 때 불러옴') + '</span>';
+    } else {
+      offChip = '<span class="sc-chip sc-builtin" data-off-chip>📦 앱 내장</span>';
+    }
+    var offlineRow = '';
+    if (BOOKSHELF) {
+      var busy = offlineBusy[s.id];
+      var savedNow = !!offlineMap[s.id];
+      offlineRow = '<div class="sc-offline" data-offline="' + esc(s.id) + '">' +
+        '<button type="button" class="sc-secondary sc-off-btn" data-act="' + (savedNow ? 'book-clear-cache' : 'book-download') + '" data-story="' + esc(s.id) + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '⏳ 저장 중…' : (savedNow ? '🧹 저장 비우기' : '📥 미리 받기')) + '</button>' +
+        '<div class="sc-off-progress' + (busy ? '' : ' hidden') + '"><div class="sc-off-bar"><div class="sc-off-fill"></div></div><span class="sc-off-text"></span></div>' +
+        '<span class="sc-off-note">' + (savedNow ? '인터넷 없이 바로 들을 수 있어요' : esc(offlineNoteText(s.id))) + '</span>' +
+        '</div>';
+    }
+    return '<article class="story-card" data-story="' + esc(s.id) + '" data-genre="' + esc(s.genre) + '" data-status="' + esc(s.status || 'complete') + '">' +
       coverHtml +
       '<div class="sc-head"><div class="sc-seal" aria-hidden="true">' + esc(g.seal) + '</div>' +
       '<div class="sc-headtext"><div class="sc-genre">' + esc(g.label) + (s.builtin === false ? ' · <span class="sc-new">새로 추가됨</span>' : '') + '</div>' +
       '<h3 class="sc-title">' + esc(s.title) + '</h3></div></div>' +
       '<p class="sc-summary">' + esc(s.summary || s.tagline) + '</p>' +
-      '<div class="sc-meta">' + readyChip + lenChip + '<span class="sc-chip">' + metaVoice + '</span>' + (dur ? '<span class="sc-chip">' + dur + '</span>' : '') +
-      '<span class="sc-chip sc-ends">🏆 ' + u + '/' + ends.length + ' 엔딩</span></div>' + progNote +
+      '<div class="sc-meta">' + chips + offChip + '</div>' + progNote +
       '<div class="sc-actions"><button type="button" class="sc-primary" data-act="enter-story" data-story="' + esc(s.id) + '">' + primary + '</button>' +
-      '<button type="button" class="sc-secondary sc-full" data-act="open-full" data-story="' + esc(s.id) + '">📖 풀버전</button>' + restartBtn + '</div>' + routeNote +
+      '<button type="button" class="sc-secondary sc-full" data-act="open-full" data-story="' + esc(s.id) + '">📖 풀버전</button>' + restartBtn + '</div>' + offlineRow + routeNote +
     '</article>';
   }
   function storySearchText(s) {
     var parts = [s.title, s.tagline, s.summary, s.genreLabel, s.genreName, s.voiceLabel];
     Object.keys(s.speakers || {}).forEach(function (k) { parts.push(k); });
+    var visited = {};
     Object.keys(s.nodes || {}).forEach(function (k) {
-      var n = s.nodes[k]; if (!n) return;
+      var n = s.nodes[k]; if (!n) return; visited[k] = true;
       parts.push(n.title || '', n.chapter || '');
       (n.lines || []).forEach(function (l) { parts.push(stripTags(l.text)); });
+    });
+    Object.keys(s.chapters || {}).forEach(function (k) {
+      if (visited[k]) return; var c = s.chapters[k] || {};
+      parts.push(c.title || '', c.chapter || '');
     });
     return parts.join(' ').toLowerCase();
   }
   function renderLibrary() {
     var stories = getAllStories();
+    if (BOOKSHELF && !indexState.loaded) {
+      $('#filterPills').innerHTML = '';
+      var lp = $('#libraryProgress'); if (lp) lp.textContent = '📚 책장 불러오는 중…';
+      if (indexState.error) {
+        $('#storyList').innerHTML = '<div class="empty-note">📕 서재 목록을 불러오지 못했어요.<br>인터넷을 확인한 뒤 다시 시도해 주세요.<div class="empty-actions"><button type="button" class="filter-pill on" data-act="reload-index">🔄 다시 불러오기</button></div></div>';
+      } else {
+        $('#storyList').innerHTML = '<div class="empty-note">📚 달빛 서재를 불러오는 중…</div>';
+      }
+      return;
+    }
     var present = {}; stories.forEach(function (s) { present[s.genre] = true; });
-    if (state.libraryFilter !== 'all' && !present[state.libraryFilter]) state.libraryFilter = 'all';
-    var pills = [{ id: 'all', label: '전체' }];
+    var validFilters = { all: true, complete: true, progress: true };
+    if (!validFilters[state.libraryFilter] && !present[state.libraryFilter]) state.libraryFilter = 'all';
+    var pills = [
+      { id: 'all', label: libraryFilterLabel('all') },
+      { id: 'complete', label: libraryFilterLabel('complete') },
+      { id: 'progress', label: libraryFilterLabel('progress') }
+    ];
     ['horror', 'folk', 'heroic', 'ai'].forEach(function (g) { if (present[g]) pills.push({ id: g, label: GENRES[g].label }); });
     $('#filterPills').innerHTML = pills.map(function (p) {
       var on = state.libraryFilter === p.id;
@@ -4042,8 +4300,11 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     var inputEl = $('#librarySearch');
     if (inputEl && inputEl.value !== (state.libraryQuery || '')) inputEl.value = state.libraryQuery || '';
     var clearBtn = $('#btnClearSearch'); if (clearBtn) clearBtn.classList.toggle('hidden', !(state.libraryQuery || '').trim());
+    var f = state.libraryFilter;
     var list = stories.filter(function (s) {
-      if (state.libraryFilter !== 'all' && s.genre !== state.libraryFilter) return false;
+      if (f === 'complete') { if (!isBookComplete(s)) return false; }
+      else if (f === 'progress') { if (!isBookInProgress(s)) return false; }
+      else if (f !== 'all' && s.genre !== f) return false;
       if (!q) return true;
       return storySearchText(s).indexOf(q) >= 0;
     });
@@ -4051,13 +4312,18 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     $('#libraryProgress').textContent = tot.got > 0 ? ('모은 엔딩 ' + tot.got + ' / ' + tot.total) : ('도전할 엔딩 ' + tot.total + '가지');
     if (!list.length) {
       if (q) {
-        $('#storyList').innerHTML = '<div class="empty-note">🔍 ‘' + esc((state.libraryQuery || '').trim()) + '’에 맞는 이야기가 없어요.<div class="empty-actions"><button type="button" class="filter-pill on" data-act="clear-search">검색 지우기</button></div></div>';
+        $('#storyList').innerHTML = '<div class="empty-note">🔍 ‘' + esc((state.libraryQuery || '').trim()) + '’에 맞는 책이 없어요.<div class="empty-actions"><button type="button" class="filter-pill on" data-act="clear-search">검색 지우기</button></div></div>';
+      } else if (f === 'progress') {
+        $('#storyList').innerHTML = '<div class="empty-note">▶ 아직 이어 듣는 책이 없어요.<br>서재에서 이야기를 펼치면 여기에 모여요.<div class="empty-actions"><button type="button" class="filter-pill on" data-act="clear-filter">전체 책 보기</button></div></div>';
+      } else if (f === 'complete') {
+        $('#storyList').innerHTML = '<div class="empty-note">✅ 완성된 책이 아직 없어요.</div>';
       } else {
         $('#storyList').innerHTML = '<div class="empty-note">이 분위기의 이야기는 아직 없어요.</div>';
       }
     } else {
       $('#storyList').innerHTML = list.map(storyCardHTML).join('');
       bindStoryCovers();
+      if (BOOKSHELF) refreshOfflineStates();
     }
   }
   function clearLibrarySearch() {
@@ -4072,6 +4338,20 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     var ct = $('#colTally'); if (ct) ct.textContent = tallyText();
     $('#colMsg').textContent = tot.got === 0 ? '아직 첫 결말이 기다리고 있어요. 서재에서 이야기를 펼쳐 보세요.'
       : (tot.got >= tot.total ? '✨ 모든 이야기의 모든 결말을 모았어요!' : '다른 선택은 다른 결말을 부릅니다. ' + (tot.total - tot.got) + '개의 결말이 아직 달빛 아래 숨어 있어요.');
+    if (BOOKSHELF) {
+      if (!indexState.loaded) {
+        $('#colStories').innerHTML = '<div class="empty-note">📚 엔딩 도감을 불러오는 중…</div>';
+        return;
+      }
+      var waiting = stories.filter(function (s) { return s._shell && !s._loaded; });
+      if (waiting.length) {
+        $('#colStories').innerHTML = '<div class="empty-note">🧭 운명 분기 지도를 펼치는 중… (' + waiting.length + '편)</div>';
+        Promise.all(waiting.map(function (s) { return ensureBook(s.id).catch(function () { return null; }); })).then(function () {
+          if (state.tab === 'collection') renderCollection();
+        });
+        return;
+      }
+    }
     $('#colStories').innerHTML = stories.map(function (s) { return destinyMapHTML(s); }).join('');
   }
   function syncPickChips() {
@@ -4312,10 +4592,12 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     if (withBack && top) { try { history.back(); } catch (e) {} }
   }
   function openStoryLengthModal(storyId) {
-    var s = findStory(storyId); if (!s) { showToast('이야기를 찾을 수 없어요'); return; }
+    withStory(storyId, function (s) { openStoryLengthModalNow(s); });
+  }
+  function openStoryLengthModalNow(s) {
     var owned = getStoryLengths(s);
     var prog = state.progress[s.id];
-    var inProg = !!(prog && s.nodes[prog.nodeId] && !s.nodes[prog.nodeId].ending);
+    var inProg = isBookInProgress(s);
     var body = '<p class="tier-modal-sub">「' + esc(s.title) + '」을(를) 어느 분량으로 펼쳐 볼까요?<br>보유 중인 분량은 바로 시작되고, 없는 분량은 양이에게 제작을 요청할 수 있어요.</p>';
     if (inProg) {
       var pn = s.nodes[prog.nodeId];
@@ -4512,6 +4794,10 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     }
     else if (act === 'open-full') openFullStory(el.getAttribute('data-story'), null);
     else if (act === 'clear-search') clearLibrarySearch();
+    else if (act === 'book-download') downloadBook(el.getAttribute('data-story'));
+    else if (act === 'book-clear-cache') clearBookCache(el.getAttribute('data-story'));
+    else if (act === 'reload-index') loadBookIndex(true);
+    else if (act === 'clear-filter') { state.libraryFilter = 'all'; saveState(); renderLibrary(); }
     else if (act === 'tier-close') closeTierModal(true);
     else if (act === 'tier-play') {
       var tpId = el.getAttribute('data-story');
@@ -4781,10 +5067,14 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
 
   /* ---------- 시작 ---------- */
   function syncOpeningStats() {
-    var stories = getAllStories(); var tot = totals(stories);
     var el = $('#opDesc'); if (!el) return;
+    if (BOOKSHELF && !indexState.loaded) {
+      el.innerHTML = '성우의 목소리로 듣는 가지 치는 옛이야기<br>달빛 서재를 불러오는 중이에요';
+      return;
+    }
+    var stories = getAllStories(); var tot = totals(stories);
     el.innerHTML = '성우의 목소리로 듣는 가지 치는 옛이야기<br>' + stories.length + '편의 이야기 · ' + tot.total + '가지 결말이 기다려요';
-    var mc = $('#mp3Count'); if (mc) { var cnt = 0; stories.forEach(function (s) { cnt += Object.keys(s.nodes).length; }); mc.textContent = cnt; }
+    var mc = $('#mp3Count'); if (mc) { var cnt = 0; stories.forEach(function (s) { cnt += storyScenes(s); }); mc.textContent = cnt; }
   }
   (function boot() {
     try { history.replaceState({ ms: 'root' }, ''); } catch (e) {}
@@ -4799,6 +5089,7 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
     // 앱을 새로 열 때마다 오프닝 페이지를 먼저 보여 준다. (state.opened가 true여도 건너뛰지 않음)
     $('#app').classList.add('hidden');
     showOpening();
+    if (BOOKSHELF) loadBookIndex();
   })();
 })();
 </script>

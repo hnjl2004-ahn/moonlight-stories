@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "app": "달빛 이야기극장",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-25",
+  "count": 4,
+  "totalDurationSec": 1616.0,
+  "totalSizeBytes": 13019174,
+  "books": [
+    {
+      "id": "fox-sister",
+      "title": "여우 누이와 밤길",
+      "genre": "horror",
+      "genreLabel": "🌙 전설의 고향",
+      "genreName": "전설의 고향",
+      "tagline": "해 질 무렵 고갯길, 숨진 줄 알았던 누이가 달빛 아래 당신을 부른다.",
+      "summary": "해가 지자 안개가 내려앉은 산모퉁이. 등 뒤에서 낯익은 목소리가 발걸음을 붙잡는다. 어젯밤 숨진 줄 알았던 누이가 달빛 아래 서 있다.",
+      "voiceLabel": "2인 대화 · 남자 이야기꾼 + 여자 이야기꾼",
+      "voices": [
+        "ko-kr-storyteller-1",
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1",
+        "누이": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 7,
+      "durationSec": 198.0,
+      "sizeBytes": 1761648,
+      "coverImage": "images/fox-sister-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "무사히 고개를 넘은 새벽",
+          "summary": "아궁이 불이 이끈 새벽. 누이는 달빛처럼 옅어지며 길을 열어 주었다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "달빛 아래 사라진 붉은 꼬리",
+          "summary": "달 아래 드러난 누이의 정체. 꼬리는 사라지고 웃음만 남았다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "여우보다 더 무서운 소원의 대가",
+          "summary": "여우를 등에 업고 소원을 빈 대가. 새벽의 울음소리는 누이의 것이 아니었다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "해 질 무렵, 고갯길",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "a": {
+          "title": "장승 곁의 촛불",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "b": {
+          "title": "붉은 고무신",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "c": {
+          "title": "빈집의 아궁이",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "end_odd": {
+          "title": "달빛 아래 사라진 붉은 꼬리",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "여우보다 더 무서운 소원의 대가",
+          "chapter": "종장",
+          "ending": "반전"
+        },
+        "end_happy": {
+          "title": "무사히 고개를 넘은 새벽",
+          "chapter": "종장",
+          "ending": "해피"
+        }
+      },
+      "tense": [
+        "end_odd",
+        "end_twist"
+      ],
+      "builtin": true,
+      "catalogId": "",
+      "length": "",
+      "availableLengths": [
+        "short"
+      ],
+      "voice": "",
+      "canonInfo": {
+        "kind": "전래 설화 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/fox-sister.json",
+      "audio": [
+        "audio/fox-sister-a.mp3",
+        "audio/fox-sister-b.mp3",
+        "audio/fox-sister-c.mp3",
+        "audio/fox-sister-end_happy.mp3",
+        "audio/fox-sister-end_odd.mp3",
+        "audio/fox-sister-end_twist.mp3",
+        "audio/fox-sister-intro.mp3"
+      ],
+      "images": [
+        "images/fox-sister-a.webp",
+        "images/fox-sister-b.webp",
+        "images/fox-sister-c.webp",
+        "images/fox-sister-end_happy.webp",
+        "images/fox-sister-end_odd.webp",
+        "images/fox-sister-end_twist.webp",
+        "images/fox-sister-intro.webp"
+      ]
+    },
+    {
+      "id": "goblin-tavern",
+      "title": "도깨비 방망이와 달빛 주막",
+      "genre": "folk",
+      "genreLabel": "📖 구전동화·민담",
+      "genreName": "구전동화·민담",
+      "tagline": "눈 내린 밤 산모퉁이에 나타난 달빛 주막과 도깨비들의 요술 방망이.",
+      "summary": "눈 내리던 밤, 산모퉁이에 초록 불을 밝힌 '달빛 주막'이 나타났다. 그 안에는 도깨비들과 요술 방망이, 그리고 메밀묵 냄새가 가득했다.",
+      "voiceLabel": "1인 서술 · 여자 이야기꾼",
+      "voices": [
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 7,
+      "durationSec": 196.8,
+      "sizeBytes": 1857253,
+      "coverImage": "images/goblin-tavern-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "나눌수록 커지는 장작과 메밀묵",
+          "summary": "나눌수록 불어난 장작과 메밀묵. 도깨비들은 그 마음을 알아보았다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "도깨비 씨름 한 판과 은빛 엽전",
+          "summary": "한 판 씨름의 값으로 받은 은빛 엽전. 주막은 새벽과 함께 사라졌다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "욕심쟁이 이웃에게 넘어간 방망이",
+          "summary": "욕심이 부른 방망이 도난. 정체는 도깨비가 아닌 욕심쟁이 이웃이었다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "눈 내리던 밤, 달빛 주막",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "a": {
+          "title": "주막 안의 도깨비들",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "b": {
+          "title": "마구간 문틈",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "c": {
+          "title": "씨름판 한 판",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "end_odd": {
+          "title": "도깨비 씨름 한 판과 은빛 엽전",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "욕심쟁이 이웃에게 넘어간 방망이",
+          "chapter": "종장",
+          "ending": "반전"
+        },
+        "end_happy": {
+          "title": "나눌수록 커지는 장작과 메밀묵",
+          "chapter": "종장",
+          "ending": "해피"
+        }
+      },
+      "tense": [
+        "c",
+        "end_twist"
+      ],
+      "builtin": true,
+      "catalogId": "",
+      "length": "",
+      "availableLengths": [
+        "short"
+      ],
+      "voice": "",
+      "canonInfo": {
+        "kind": "전래 민담 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/goblin-tavern.json",
+      "audio": [
+        "audio/goblin-tavern-a.mp3",
+        "audio/goblin-tavern-b.mp3",
+        "audio/goblin-tavern-c.mp3",
+        "audio/goblin-tavern-end_happy.mp3",
+        "audio/goblin-tavern-end_odd.mp3",
+        "audio/goblin-tavern-end_twist.mp3",
+        "audio/goblin-tavern-intro.mp3"
+      ],
+      "images": [
+        "images/goblin-tavern-a.webp",
+        "images/goblin-tavern-b.webp",
+        "images/goblin-tavern-c.webp",
+        "images/goblin-tavern-end_happy.webp",
+        "images/goblin-tavern-end_odd.webp",
+        "images/goblin-tavern-end_twist.webp",
+        "images/goblin-tavern-intro.webp"
+      ]
+    },
+    {
+      "id": "secret-edict",
+      "title": "암행어사의 비밀 봉서",
+      "genre": "heroic",
+      "genreLabel": "⚔️ 설화·영웅담",
+      "genreName": "설화·영웅담",
+      "tagline": "섣달그믐 밤, 작은 고을에 숨겨진 밀서 한 통과 사라진 세금의 진실.",
+      "summary": "눈보라 치는 섣달그믐 밤, 낡은 도포를 입은 당신은 작은 고을에 다다랐다. 품 안에는 봉인이 굳게 닫힌 비밀 봉서 한 통이 있다.",
+      "voiceLabel": "2인 대화 · 남자 이야기꾼 + 차분한 남자",
+      "voices": [
+        "ko-kr-storyteller-1",
+        "ko-kr-assistant-5"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1",
+        "암행어사": "ko-kr-assistant-5"
+      },
+      "start": "intro",
+      "scenes": 7,
+      "durationSec": 202.5,
+      "sizeBytes": 1843151,
+      "coverImage": "images/secret-edict-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "마패가 울려 퍼진 동헌 마당",
+          "summary": "마패가 울리고, 구휼미 가마가 세상에 드러났다. 고을에 진짜 새벽이 밝았다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "사라진 봉서와 두 번째 밀서",
+          "summary": "빈 봉서, 그리고 당신의 이름이 적힌 두 번째 밀서. 함정은 처음부터 당신을 향해 있었다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "백성들의 증언이 바꾼 진짜 진실",
+          "summary": "현감은 도둑이 아니었다. 백성들의 증언이 가리킨 진짜 도둑은 관아 서리와 큰 상인이었다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "눈보라 치는 섣달그믐 밤",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "a": {
+          "title": "관아 정문과 동헌 잔치",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "b": {
+          "title": "장터의 소문꾼",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "c": {
+          "title": "동헌 마당의 마패",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "end_odd": {
+          "title": "사라진 봉서와 두 번째 밀서",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "백성들의 증언이 바꾼 진짜 진실",
+          "chapter": "종장",
+          "ending": "반전"
+        },
+        "end_happy": {
+          "title": "마패가 울려 퍼진 동헌 마당",
+          "chapter": "종장",
+          "ending": "해피"
+        }
+      },
+      "tense": [
+        "c",
+        "end_odd",
+        "end_twist"
+      ],
+      "builtin": true,
+      "catalogId": "",
+      "length": "",
+      "availableLengths": [
+        "short"
+      ],
+      "voice": "",
+      "canonInfo": {
+        "kind": "대표 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/secret-edict.json",
+      "audio": [
+        "audio/secret-edict-a.mp3",
+        "audio/secret-edict-b.mp3",
+        "audio/secret-edict-c.mp3",
+        "audio/secret-edict-end_happy.mp3",
+        "audio/secret-edict-end_odd.mp3",
+        "audio/secret-edict-end_twist.mp3",
+        "audio/secret-edict-intro.mp3"
+      ],
+      "images": [
+        "images/secret-edict-a.webp",
+        "images/secret-edict-b.webp",
+        "images/secret-edict-c.webp",
+        "images/secret-edict-end_happy.webp",
+        "images/secret-edict-end_odd.webp",
+        "images/secret-edict-end_twist.webp",
+        "images/secret-edict-intro.webp"
+      ]
+    },
+    {
+      "id": "jopsal-chonggak",
+      "title": "좁쌀 한 톨 총각",
+      "genre": "heroic",
+      "genreLabel": "⚔️ 설화·영웅담",
+      "genreName": "설화·영웅담",
+      "tagline": "좁쌀 한 톨로 시작해 만석 창고를 이룬 총각. 까치를 살리고 산적과 원수를 지혜로 넘긴 긴 이야기.",
+      "summary": "좁쌀 한 톨로 시작한 장사가 차곡차곡 불어난 총각. 까치를 살리고 산적과 원수를 지혜로 넘기며 큰 부자가 되어 가난한 이웃을 돕는다.",
+      "voiceLabel": "1인 서술 · 남자 이야기꾼",
+      "voices": [
+        "ko-kr-storyteller-1"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1"
+      },
+      "start": "intro",
+      "scenes": 17,
+      "durationSec": 1018.71,
+      "sizeBytes": 7557122,
+      "coverImage": "images/jopsal-chonggak-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "한 톨이 백 가마가 되어 돌아오다",
+          "summary": "좁쌀 한 톨에서 시작한 총각은 큰 부자가 되어 이웃과 나눴고, 마을에는 굶는 사람이 없어졌다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "줄지 않는 좁쌀 한 톨",
+          "summary": "까치가 가리킨 낡은 자루 — 아무리 쏟아도 바닥에 늘 좁쌀 한 톨이 남아 있었다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "원수는 아버지의 오랜 친구였다",
+          "summary": "이름표의 내력을 캐 보니 창고는 아버지가 남긴 것. 원수라 여겼던 박 첨지는 총각을 시험한 은인이었다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "좁쌀 한 톨",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "market": {
+          "title": "장터의 물 한 바가지",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "magpie": {
+          "title": "산모퉁이의 다친 까치",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "stall": {
+          "title": "닭 한 마리에서 씨앗 한 자루로",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "field": {
+          "title": "좁쌀밭에 내린 풍년",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "mill": {
+          "title": "방앗간 앞의 첫 장사",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "barn": {
+          "title": "불어나는 좁쌀가마",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "bandit": {
+          "title": "고갯길의 산적",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "enemy": {
+          "title": "원수 박 첨지의 함정",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "ambush": {
+          "title": "산적 두목과의 지혜 시합",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "court": {
+          "title": "원수의 송사, 뒤집히다",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "rich": {
+          "title": "만석꾼 총각",
+          "chapter": "제7장",
+          "ending": null
+        },
+        "moon": {
+          "title": "달빛 아래 까치",
+          "chapter": "제7장",
+          "ending": null
+        },
+        "charity": {
+          "title": "열린 창고 문",
+          "chapter": "제8장",
+          "ending": null
+        },
+        "end_happy": {
+          "title": "한 톨이 백 가마가 되어 돌아오다",
+          "chapter": "종장",
+          "ending": "해피"
+        },
+        "end_odd": {
+          "title": "줄지 않는 좁쌀 한 톨",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "원수는 아버지의 오랜 친구였다",
+          "chapter": "종장",
+          "ending": "반전"
+        }
+      },
+      "tense": [
+        "ambush",
+        "enemy",
+        "court",
+        "end_twist"
+      ],
+      "builtin": false,
+      "catalogId": "jopsal-chonggak",
+      "length": "epic",
+      "availableLengths": [
+        "epic"
+      ],
+      "voice": "man",
+      "canonInfo": {
+        "kind": "전래 설화 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/jopsal-chonggak.json",
+      "audio": [
+        "audio/jopsal-chonggak-ambush.mp3",
+        "audio/jopsal-chonggak-bandit.mp3",
+        "audio/jopsal-chonggak-barn.mp3",
+        "audio/jopsal-chonggak-charity.mp3",
+        "audio/jopsal-chonggak-court.mp3",
+        "audio/jopsal-chonggak-end_happy.mp3",
+        "audio/jopsal-chonggak-end_odd.mp3",
+        "audio/jopsal-chonggak-end_twist.mp3",
+        "audio/jopsal-chonggak-enemy.mp3",
+        "audio/jopsal-chonggak-field.mp3",
+        "audio/jopsal-chonggak-intro.mp3",
+        "audio/jopsal-chonggak-magpie.mp3",
+        "audio/jopsal-chonggak-market.mp3",
+        "audio/jopsal-chonggak-mill.mp3",
+        "audio/jopsal-chonggak-moon.mp3",
+        "audio/jopsal-chonggak-rich.mp3",
+        "audio/jopsal-chonggak-stall.mp3"
+      ],
+      "images": [
+        "images/jopsal-chonggak-ambush.webp",
+        "images/jopsal-chonggak-bandit.webp",
+        "images/jopsal-chonggak-barn.webp",
+        "images/jopsal-chonggak-charity.webp",
+        "images/jopsal-chonggak-court.webp",
+        "images/jopsal-chonggak-end_happy.webp",
+        "images/jopsal-chonggak-end_odd.webp",
+        "images/jopsal-chonggak-end_twist.webp",
+        "images/jopsal-chonggak-enemy.webp",
+        "images/jopsal-chonggak-field.webp",
+        "images/jopsal-chonggak-intro.webp",
+        "images/jopsal-chonggak-magpie.webp",
+        "images/jopsal-chonggak-market.webp",
+        "images/jopsal-chonggak-mill.webp",
+        "images/jopsal-chonggak-moon.webp",
+        "images/jopsal-chonggak-rich.webp",
+        "images/jopsal-chonggak-stall.webp"
+      ]
+    }
+  ]
+}

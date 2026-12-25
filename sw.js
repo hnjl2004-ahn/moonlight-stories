@@ -1,14 +1,15 @@
-/* 달빛 이야기극장 단독 PWA Service Worker.
- * - 셸(index.html·manifest·아이콘)만 미리 캐시한다. (가볍고 빠른 설치)
- * - audio/*.mp3 · images/*.webp 는 '요청 시 저장'하는 온디맨드 캐시.
- *   -> 앞으로 이야기가 수십 편 늘어도 초기 설치 용량은 거의 그대로다.
+/* 달빛 이야기극장 단독 PWA Service Worker (v1.1.0 통합 도서관).
+ * - 셸(index.html·manifest·아이콘)과 책 목록(books/index.json)만 미리 캐시한다. (가볍고 빠른 설치)
+ * - books/<id>.json · audio/*.mp3 · images/*.webp 는 '요청 시 저장'하는 온디맨드 캐시.
+ *   -> 책 데이터는 열 때(또는 미리 받기)만 받아오고, 앞으로 책이 늘어도 초기 설치 용량은 거의 그대로다.
  * - 버전을 올리면 이전 캐시는 자동 삭제된다. */
-const SW_VERSION = 'pwa-moonlight-v1.0.0-20261225';
+const SW_VERSION = 'pwa-moonlight-v1.1.0-20261225';
 const CACHE_PREFIX = 'pwa-moonlight-';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./books/index.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
@@ -65,7 +66,7 @@ async function serveRange(full, rangeHeader) {
   return new Response(chunk, { status: 206, statusText: 'Partial Content', headers });
 }
 
-// 오디오·이미지: 캐시 우선 → 없으면 전체를 받아 저장(요청 시 저장) → Range 요청엔 206으로 잘라 응답
+// 책 대본 · 오디오 · 이미지: 캐시 우선 → 없으면 전체를 받아 저장(요청 시 저장) → Range 요청엔 206으로 잘라 응답
 async function onDemand(req, url) {
   const cache = await caches.open(SW_VERSION);
   const hit = await cache.match(url.href);
@@ -73,7 +74,6 @@ async function onDemand(req, url) {
   try {
     const fresh = await fetch(url.href, { cache: 'no-store' });
     if (fresh && fresh.status === 200) {
-      const ct = fresh.headers.get('content-type') || '';
       const isRangeable = /\.mp3$/i.test(url.pathname);
       // 저장용 응답은 Range 없는 전체 200 본문 복사본
       const stored = fresh.clone();
@@ -116,13 +116,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 오디오·이미지: 요청 시 저장하는 온디맨드 캐시
-  if (/\/(audio|images)\//.test(url.pathname)) {
+  // 책 대본(books/<id>.json) · 오디오 · 이미지: 요청 시 저장하는 온디맨드 캐시
+  if (/\/books\/.+\.json$/i.test(url.pathname) || /\/(audio|images)\//.test(url.pathname)) {
     event.respondWith(onDemand(req, url));
     return;
   }
 
-  // 그 외 정적 자원(아이콘·매니페스트)은 캐시 우선 → 없으면 네트워크
+  // 그 외 정적 자원(아이콘·매니페스트·셸)은 캐시 우선 → 없으면 네트워크
   event.respondWith((async () => {
     const cache = await caches.open(SW_VERSION);
     const hit = await cache.match(req, { ignoreSearch: true });

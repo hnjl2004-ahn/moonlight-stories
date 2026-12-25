@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
 <meta name="color-scheme" content="dark">
-<script>window.__MOONLIGHT_BOOKSHELF__=true;window.__MOONLIGHT_SW_CACHE__='pwa-moonlight-v1.1.0-20261225';</script>
+<script>window.__MOONLIGHT_BOOKSHELF__=true;window.__MOONLIGHT_SW_CACHE__='pwa-moonlight-v1.2.0-20261225';</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
@@ -1706,7 +1706,7 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
   var offlineMap = {};
   var offlineBusy = {};
   var LIB_FILTER_LABELS = { all: '전체', complete: '완성(바로 듣기)', progress: '이어 듣기' };
-  var STORY_SIZES = {"fox-sister":1754640,"goblin-tavern":1849982,"secret-edict":1835266,"jopsal-chonggak":7528968};
+  var STORY_SIZES = {"fox-sister":1754640,"goblin-tavern":1849982,"secret-edict":1835266,"jopsal-chonggak":7528968,"hae-dal-onu-i":7949912};
   function storySizeBytes(s) { return (s && Number(s.sizeBytes)) || (s && STORY_SIZES[s.id]) || 0; }
   function libraryFilterLabel(id) {
     if (id === 'complete') return BOOKSHELF ? '완성(바로 듣기)' : '완성';
@@ -3350,10 +3350,59 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
   }
 
   /* ---------- 리더 열기 · 닫기 · 장면 이동 ---------- */
-  /* ---------- 장면 삽화 (images/<storyId>-<nodeId>.webp) ---------- */
+  /* ---------- 장면 삽화 ----------
+   * 미니앱: 폴더 파일 수 제한(80개) 때문에 55장을 art-sheet-N.webp 3장으로 묶어 두고,
+   *         칸(ART_RECTS)을 잘라 data URL 로 보여 준다. (56 MP3 + 3 시트 = 58개 파일)
+   * 단독 PWA(BOOKSHELF): 낱장 images/<storyId>-<nodeId>.webp 파일을 그대로 쓴다. */
+  var ART_SHEETS = ['images/art-sheet-1.webp','images/art-sheet-2.webp','images/art-sheet-3.webp'];
+  var ART_RECTS = {'fox-sister-end_odd':[0,0,0,540,720],'fox-sister-intro':[0,540,0,540,720],'hae-dal-onu-i-rope':[0,1080,0,540,720],'hae-dal-onu-i-sky':[0,1620,0,540,720],'hae-dal-onu-i-tree':[0,2160,0,540,720],'jopsal-chonggak-intro':[0,0,720,540,720],'fox-sister-b':[0,0,1440,720,540],'fox-sister-c':[0,720,1440,720,540],'fox-sister-end_happy':[0,1440,1440,720,540],'fox-sister-end_twist':[0,2160,1440,720,540],'goblin-tavern-b':[0,0,1980,720,540],'goblin-tavern-c':[0,720,1980,720,540],'goblin-tavern-end_happy':[0,1440,1980,720,540],'goblin-tavern-end_odd':[0,2160,1980,720,540],'goblin-tavern-end_twist':[1,0,0,720,540],'goblin-tavern-intro':[1,720,0,720,540],'hae-dal-onu-i-ash':[1,1440,0,720,540],'hae-dal-onu-i-den':[1,2160,0,720,540],'hae-dal-onu-i-door':[1,0,540,720,540],'hae-dal-onu-i-end_happy':[1,720,540,720,540],'hae-dal-onu-i-end_odd':[1,1440,540,720,540],'hae-dal-onu-i-end_twist':[1,2160,540,720,540],'hae-dal-onu-i-intro':[1,0,1080,720,540],'hae-dal-onu-i-remain':[1,720,1080,720,540],'hae-dal-onu-i-talisman':[1,1440,1080,720,540],'hae-dal-onu-i-trail':[1,2160,1080,720,540],'hae-dal-onu-i-voice':[1,0,1620,720,540],'hae-dal-onu-i-window':[1,720,1620,720,540],'jopsal-chonggak-barn':[1,1440,1620,720,540],'jopsal-chonggak-end_odd':[1,2160,1620,720,540],'jopsal-chonggak-magpie':[1,0,2160,720,540],'jopsal-chonggak-market':[1,720,2160,720,540],'jopsal-chonggak-mill':[1,1440,2160,720,540],'jopsal-chonggak-rich':[1,2160,2160,720,540],'secret-edict-b':[2,0,0,720,540],'secret-edict-end_happy':[2,720,0,720,540],'secret-edict-end_odd':[2,1440,0,720,540],'secret-edict-end_twist':[2,2160,0,720,540],'secret-edict-intro':[2,0,540,720,540],'fox-sister-a':[2,0,1080,720,405],'goblin-tavern-a':[2,720,1080,720,405],'hae-dal-onu-i-shrine':[2,1440,1080,720,405],'hae-dal-onu-i-yard':[2,2160,1080,720,405],'jopsal-chonggak-ambush':[2,0,1485,720,405],'jopsal-chonggak-bandit':[2,720,1485,720,405],'jopsal-chonggak-charity':[2,1440,1485,720,405],'jopsal-chonggak-court':[2,2160,1485,720,405],'jopsal-chonggak-end_happy':[2,0,1890,720,405],'jopsal-chonggak-end_twist':[2,720,1890,720,405],'jopsal-chonggak-enemy':[2,1440,1890,720,405],'jopsal-chonggak-field':[2,2160,1890,720,405],'jopsal-chonggak-moon':[2,0,2295,720,405],'jopsal-chonggak-stall':[2,720,2295,720,405],'secret-edict-a':[2,1440,2295,720,405],'secret-edict-c':[2,2160,2295,720,405]};
   var readerArtToken = 0;
   var readerArtLoaded = '';
+  var artSheetImgs = {}, artSheetWaiters = {}, artCellUrls = {}, artCellWaiters = {};
   function storyImageSrc(storyId, nodeId) { return 'images/' + storyId + '-' + nodeId + '.webp'; }
+  function loadArtSheet(idx, cb) {
+    var im = artSheetImgs[idx];
+    if (im && im.complete && im.naturalWidth > 0) { cb(im); return; }
+    if (!artSheetWaiters[idx]) artSheetWaiters[idx] = [];
+    artSheetWaiters[idx].push(cb);
+    if (im) return;
+    im = new Image(); artSheetImgs[idx] = im;
+    var done = function (ok) {
+      var ws = artSheetWaiters[idx] || []; artSheetWaiters[idx] = [];
+      if (!ok) artSheetImgs[idx] = null;
+      ws.forEach(function (fn) { try { fn(ok ? im : null); } catch (e) {} });
+    };
+    im.onload = function () { done(true); };
+    im.onerror = function () { done(false); };
+    im.src = ART_SHEETS[idx];
+  }
+  function artCellUrl(key, cb) {
+    if (artCellUrls[key]) { cb(artCellUrls[key]); return; }
+    var r = ART_RECTS[key]; if (!r) { cb(null); return; }
+    if (!artCellWaiters[key]) artCellWaiters[key] = [];
+    artCellWaiters[key].push(cb);
+    if (artCellWaiters[key].length > 1) return;
+    loadArtSheet(r[0], function (sheet) {
+      var ws = artCellWaiters[key] || []; delete artCellWaiters[key];
+      if (!sheet) { ws.forEach(function (fn) { try { fn(null); } catch (e) {} }); return; }
+      var url = null;
+      try {
+        var c = document.createElement('canvas'); c.width = r[3]; c.height = r[4];
+        var g = c.getContext('2d'); g.drawImage(sheet, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
+        url = c.toDataURL('image/png');
+      } catch (e) { url = null; }
+      if (url) artCellUrls[key] = url;
+      ws.forEach(function (fn) { try { fn(url); } catch (e) {} });
+    });
+  }
+  function resolveStoryArt(storyId, nodeId, cb) {
+    if (BOOKSHELF) { cb({ src: storyImageSrc(storyId, nodeId) }); return; }
+    var key = storyId + '-' + nodeId;
+    var r = ART_RECTS[key];
+    if (!r) { cb(null); return; }
+    if (artCellUrls[key]) { cb({ src: artCellUrls[key], w: r[3], h: r[4] }); return; }
+    artCellUrl(key, function (url) { cb(url ? { src: url, w: r[3], h: r[4] } : null); });
+  }
   function setPortraitClass(wrap, w, h) { if (wrap) wrap.classList.toggle('is-portrait', !!(w && h && h > w)); }
   function setReaderArt(storyId, nodeId) {
     var wrap = $('#reader-art'), img = $('#readerArtImg');
@@ -3368,19 +3417,26 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
       return;
     }
     wrap.classList.remove('show');
-    var pre = new Image();
-    pre.onload = function () {
+    resolveStoryArt(storyId, nodeId, function (res) {
       if (token !== readerArtToken) return;
-      img.src = src; readerArtLoaded = src;
-      setPortraitClass(wrap, pre.naturalWidth, pre.naturalHeight);
-      wrap.classList.remove('hidden');
-      requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === readerArtToken) wrap.classList.add('show'); }); });
-    };
-    pre.onerror = function () {
-      if (token !== readerArtToken) return;
-      wrap.classList.add('hidden'); wrap.classList.remove('show'); wrap.removeAttribute('data-src');
-    };
-    pre.src = src;
+      if (!res || !res.src) {
+        wrap.classList.add('hidden'); wrap.classList.remove('show'); wrap.removeAttribute('data-src');
+        return;
+      }
+      var pre = new Image();
+      pre.onload = function () {
+        if (token !== readerArtToken) return;
+        img.src = res.src; readerArtLoaded = src;
+        setPortraitClass(wrap, pre.naturalWidth || res.w, pre.naturalHeight || res.h);
+        wrap.classList.remove('hidden');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === readerArtToken) wrap.classList.add('show'); }); });
+      };
+      pre.onerror = function () {
+        if (token !== readerArtToken) return;
+        wrap.classList.add('hidden'); wrap.classList.remove('show'); wrap.removeAttribute('data-src');
+      };
+      pre.src = res.src;
+    });
   }
   function hideReaderArt() {
     readerArtToken++;
@@ -3395,6 +3451,14 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
       function hideCover() { wrap.style.display = 'none'; }
       img.addEventListener('error', hideCover);
       img.addEventListener('load', function () { setPortraitClass(wrap, img.naturalWidth, img.naturalHeight); });
+      if (!img.getAttribute('src')) {
+        var csid = img.getAttribute('data-cover-story'), cnid = img.getAttribute('data-cover-node');
+        resolveStoryArt(csid, cnid, function (res) {
+          if (!res || !res.src) { hideCover(); return; }
+          img.src = res.src;
+        });
+        return;
+      }
       if (img.complete) {
         if (img.naturalWidth > 0) setPortraitClass(wrap, img.naturalWidth, img.naturalHeight);
         else hideCover();
@@ -3545,9 +3609,8 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
         forksHtml = '<div class="ec-journey"><div class="ec-journey-head">📜 지나온 갈림길</div><div class="journey-pills"><span class="journey-pill">갈림길 없이 곧장 이어진 이야기</span></div></div>';
       }
       ec.className = 'ending-card type-' + e.type;
-      var endArtSrc = storyImageSrc(story.id, nodeId);
       ec.innerHTML =
-        '<div class="ec-art" id="ending-art"><div class="ea-frame"><img id="endingArtImg" src="' + esc(endArtSrc) + '" alt="" decoding="async"></div></div>' +
+        '<div class="ec-art" id="ending-art"><div class="ea-frame"><img id="endingArtImg" alt="" decoding="async"></div></div>' +
         '<div class="ec-label">이야기의 끝</div>' +
         '<span class="ec-type t-' + esc(e.type) + '">' + esc(e.type) + '</span>' +
         stampHTML(e.type) +
@@ -3574,10 +3637,12 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
         var hideEart = function () { eart.style.display = 'none'; };
         eimg.addEventListener('error', hideEart);
         eimg.addEventListener('load', function () { setPortraitClass(eart, eimg.naturalWidth, eimg.naturalHeight); });
-        if (eimg.complete) {
-          if (eimg.naturalWidth > 0) setPortraitClass(eart, eimg.naturalWidth, eimg.naturalHeight);
-          else hideEart();
-        }
+        resolveStoryArt(story.id, nodeId, function (res) {
+          if (!document.body.contains(eimg)) return;
+          if (!res || !res.src) { hideEart(); return; }
+          eimg.src = res.src;
+          if (eimg.complete && eimg.naturalWidth > 0) setPortraitClass(eart, eimg.naturalWidth, eimg.naturalHeight);
+        });
       }
     } else { ec.innerHTML = ''; ec.classList.add('hidden'); }
 
@@ -4221,8 +4286,8 @@ html.reduce-motion .reader-art { transition: none; transform: none; }
       s.canonInfo.otherTypes.forEach(function (t) { if (un[t]) othersOpen++; });
     }
     if (othersTotal > 0) routeNote = '<div class="sc-route-note">📜 원작 루트 열림 · 🔀 다른 선택 루트 ' + othersOpen + '/' + othersTotal + ' 열림</div>';
-    var coverSrc = s.coverImage || storyImageSrc(s.id, s.start || 'intro');
-    var coverHtml = '<div class="sc-cover"><img src="' + esc(coverSrc) + '" alt="" loading="lazy" decoding="async"></div>';
+    var coverSrc = s.coverImage || (BOOKSHELF ? storyImageSrc(s.id, s.start || 'intro') : '');
+    var coverHtml = '<div class="sc-cover"><img' + (coverSrc ? ' src="' + esc(coverSrc) + '"' : '') + ' alt="" loading="lazy" decoding="async" data-cover-story="' + esc(s.id) + '" data-cover-node="' + esc(s.start || 'intro') + '"></div>';
     var chips = '<span class="sc-chip sc-scenes">🎬 ' + scenes + '장면</span>' +
       '<span class="sc-chip">' + metaVoice + '</span>' +
       (dur ? '<span class="sc-chip sc-dur">' + dur + '</span>' : '') +

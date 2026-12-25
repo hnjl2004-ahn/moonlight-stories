@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "app": "달빛 이야기극장",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "updatedAt": "2026-12-25",
-  "count": 4,
-  "totalDurationSec": 1616.0,
-  "totalSizeBytes": 13019174,
+  "count": 5,
+  "totalDurationSec": 2661.6,
+  "totalSizeBytes": 20969086,
   "books": [
     {
       "id": "fox-sister",
@@ -550,6 +550,196 @@
         "images/jopsal-chonggak-moon.webp",
         "images/jopsal-chonggak-rich.webp",
         "images/jopsal-chonggak-stall.webp"
+      ]
+    },
+    {
+      "id": "hae-dal-onu-i",
+      "title": "해와 달이 된 오누이",
+      "genre": "folk",
+      "genreLabel": "📖 구전동화·민담",
+      "genreName": "구전동화·민담",
+      "tagline": "해 질 녘 문을 두드린 낯선 목소리. 오누이와 호랑이, 그리고 하늘로 오른 두 줄의 전설.",
+      "summary": "호랑이에게 엄마를 잃은 오누이. 동아줄과 새끼줄을 타고 하늘로 오르자 동아줄은 굳어 해가, 새끼줄은 달이 됐다는 전설.",
+      "voiceLabel": "1인 서술 · 여자 이야기꾼",
+      "voices": [
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 17,
+      "durationSec": 1045.55,
+      "sizeBytes": 7949912,
+      "coverImage": "images/hae-dal-onu-i-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "해와 달이 된 오누이",
+          "summary": "동아줄은 해가 되고 새끼줄은 달이 되어, 오누이가 밤낮으로 서로를 비추게 되었다. 호랑이는 삭은 새끼줄이 끊어져 조밭으로 떨어졌다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "해를 삼킨 검은 그림자",
+          "summary": "불쌍해서 호랑이에게도 줄을 내려 준 오누이. 호랑이는 해를 따라다니며 가끔 해를 삼키는 검은 그림자가 되었다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "호랑이는 엄마가 부탁한 심부름꾼",
+          "summary": "엄마는 오래 앓던 병으로 스스로 산군에게 몸을 맡기며 오누이를 지켜 달라 빌었다. 호랑이는 그 부탁을 받든 산신령의 길잡이였다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "해 질 녘, 엄마의 빈자리",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "door": {
+          "title": "문 밖의 목소리",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "voice": {
+          "title": "엄마 같지 않은 목소리",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "window": {
+          "title": "창호지에 뚫린 노란 눈",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "yard": {
+          "title": "뒷문 밖 달빛",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "tree": {
+          "title": "감나무 위의 오누이",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "rope": {
+          "title": "하늘로 내려온 두 줄",
+          "chapter": "제7장",
+          "ending": null
+        },
+        "sky": {
+          "title": "해와 달이 굳은 자리",
+          "chapter": "제8장",
+          "ending": null
+        },
+        "end_happy": {
+          "title": "해와 달이 된 오누이",
+          "chapter": "종장",
+          "ending": "해피"
+        },
+        "end_odd": {
+          "title": "해를 삼킨 검은 그림자",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "호랑이는 엄마가 부탁한 심부름꾼",
+          "chapter": "종장",
+          "ending": "반전"
+        },
+        "trail": {
+          "title": "산모퉁이의 고무신 한 짝",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "den": {
+          "title": "호랑이 굴 앞의 새끼 호랑이",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "talisman": {
+          "title": "보따리 속 부적 한 장",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "shrine": {
+          "title": "산신령의 돌단",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "ash": {
+          "title": "부뚜막의 재 한 줌",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "remain": {
+          "title": "마루 밑의 숨소리",
+          "chapter": "제5장",
+          "ending": null
+        }
+      },
+      "tense": [
+        "voice",
+        "window",
+        "remain",
+        "tree",
+        "end_twist"
+      ],
+      "builtin": false,
+      "catalogId": "hae-dal-onu-i",
+      "length": "epic",
+      "availableLengths": [
+        "epic"
+      ],
+      "voice": "woman",
+      "canonInfo": {
+        "kind": "전래 동화 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/hae-dal-onu-i.json",
+      "audio": [
+        "audio/hae-dal-onu-i-ash.mp3",
+        "audio/hae-dal-onu-i-den.mp3",
+        "audio/hae-dal-onu-i-door.mp3",
+        "audio/hae-dal-onu-i-end_happy.mp3",
+        "audio/hae-dal-onu-i-end_odd.mp3",
+        "audio/hae-dal-onu-i-end_twist.mp3",
+        "audio/hae-dal-onu-i-intro.mp3",
+        "audio/hae-dal-onu-i-remain.mp3",
+        "audio/hae-dal-onu-i-rope.mp3",
+        "audio/hae-dal-onu-i-shrine.mp3",
+        "audio/hae-dal-onu-i-sky.mp3",
+        "audio/hae-dal-onu-i-talisman.mp3",
+        "audio/hae-dal-onu-i-trail.mp3",
+        "audio/hae-dal-onu-i-tree.mp3",
+        "audio/hae-dal-onu-i-voice.mp3",
+        "audio/hae-dal-onu-i-window.mp3",
+        "audio/hae-dal-onu-i-yard.mp3"
+      ],
+      "images": [
+        "images/hae-dal-onu-i-ash.webp",
+        "images/hae-dal-onu-i-den.webp",
+        "images/hae-dal-onu-i-door.webp",
+        "images/hae-dal-onu-i-end_happy.webp",
+        "images/hae-dal-onu-i-end_odd.webp",
+        "images/hae-dal-onu-i-end_twist.webp",
+        "images/hae-dal-onu-i-intro.webp",
+        "images/hae-dal-onu-i-remain.webp",
+        "images/hae-dal-onu-i-rope.webp",
+        "images/hae-dal-onu-i-shrine.webp",
+        "images/hae-dal-onu-i-sky.webp",
+        "images/hae-dal-onu-i-talisman.webp",
+        "images/hae-dal-onu-i-trail.webp",
+        "images/hae-dal-onu-i-tree.webp",
+        "images/hae-dal-onu-i-voice.webp",
+        "images/hae-dal-onu-i-window.webp",
+        "images/hae-dal-onu-i-yard.webp"
       ]
     }
   ]

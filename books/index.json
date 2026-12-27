@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "app": "달빛 이야기극장",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "updatedAt": "2026-12-27",
-  "count": 6,
-  "totalDurationSec": 3676.4,
-  "totalSizeBytes": 27493076,
+  "count": 7,
+  "totalDurationSec": 4688.9,
+  "totalSizeBytes": 34887826,
   "books": [
     {
       "id": "fox-sister",
@@ -937,6 +937,201 @@
         "images/janghwa-hongryeon-pond.webp",
         "images/janghwa-hongryeon-runaway.webp",
         "images/janghwa-hongryeon-sister.webp"
+      ]
+    },
+    {
+      "id": "jaringobi-gwisin",
+      "title": "자린고비와 귀신",
+      "genre": "horror",
+      "genreLabel": "👻 전설의 고향",
+      "genreName": "전설의 고향",
+      "tagline": "한 푼도 아끼는 자린고비에게 어느 밤 귀신이 찾아왔다. 목숨값을 깎고 또 깎아, 마침내 엽전 한 닢으로 귀신을 물리친 이야기.",
+      "summary": "한 푼도 아끼는 자린고비에게 귀신이 찾아와 목숨을 내놓으라 한다. 자린고비는 아끼고 또 아껴서 귀신마저 지치게 만들고, 마지막엔 엽전 한 닢으로 귀신을 물리친다.",
+      "voiceLabel": "2인 대화 · 남자 이야기꾼 + 여자 귀신",
+      "voices": [
+        "ko-kr-storyteller-1",
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1",
+        "자린고비": "ko-kr-storyteller-1",
+        "귀신": "ko-kr-storyteller-9",
+        "아낙": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 17,
+      "durationSec": 1012.54,
+      "sizeBytes": 7394750,
+      "coverImage": "images/jaringobi-gwisin-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "한 닢으로 이긴 자린고비",
+          "summary": "자린고비는 엽전 한 닢으로 귀신을 물리쳤다. 그날 뒤로 아끼되 나눌 줄 아는 사람이 되어 마을에 웃음과 교훈을 남겼다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "밤마다 울리는 엽전 소리",
+          "summary": "엽전 한 닢을 주고받은 뒤로, 밤마다 빈 창고에서 엽전 굴러가는 소리가 들린다. 써도 쓰지도 않는 푼돈이 줄지 않는 기묘한 전설."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "가면 아래의 어머니",
+          "summary": "귀신은 사실 자린고비의 인색한 마음을 시험하러 온 돌아가신 어머니였다. 시험을 마친 어머니는 웃으며 사라졌다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "달 없는 밤, 사립문 밖",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "pretend": {
+          "title": "자는 척, 엿듣는 귀",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "bargain": {
+          "title": "마루 위의 흥정",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "neighbor": {
+          "title": "수군거리는 이웃",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "lamp": {
+          "title": "콩 한 톨 등잔불",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "shoes": {
+          "title": "저승길 신발",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "incense": {
+          "title": "향은 반 대만",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "feast": {
+          "title": "귀신의 저녁상",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "shroud": {
+          "title": "수의 한 자락",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "warehouse": {
+          "title": "빈 창고",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "dawn": {
+          "title": "닭이 울기 전",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "test": {
+          "title": "낯익은 얼굴",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "coin": {
+          "title": "엽전 한 닢",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "ledger": {
+          "title": "외상 장부",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "end_happy": {
+          "title": "한 닢으로 이긴 자린고비",
+          "chapter": "종장",
+          "ending": "해피"
+        },
+        "end_odd": {
+          "title": "밤마다 울리는 엽전 소리",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "가면 아래의 어머니",
+          "chapter": "종장",
+          "ending": "반전"
+        }
+      },
+      "tense": [
+        "lamp",
+        "shroud",
+        "dawn",
+        "test",
+        "end_odd",
+        "end_twist"
+      ],
+      "builtin": false,
+      "catalogId": "jaringobi-gwisin",
+      "length": "epic",
+      "availableLengths": [
+        "epic"
+      ],
+      "voice": "duo",
+      "canonInfo": {
+        "kind": "전래 고담 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/jaringobi-gwisin.json",
+      "audio": [
+        "audio/jaringobi-gwisin-bargain.mp3",
+        "audio/jaringobi-gwisin-coin.mp3",
+        "audio/jaringobi-gwisin-dawn.mp3",
+        "audio/jaringobi-gwisin-end_happy.mp3",
+        "audio/jaringobi-gwisin-end_odd.mp3",
+        "audio/jaringobi-gwisin-end_twist.mp3",
+        "audio/jaringobi-gwisin-feast.mp3",
+        "audio/jaringobi-gwisin-incense.mp3",
+        "audio/jaringobi-gwisin-intro.mp3",
+        "audio/jaringobi-gwisin-lamp.mp3",
+        "audio/jaringobi-gwisin-ledger.mp3",
+        "audio/jaringobi-gwisin-neighbor.mp3",
+        "audio/jaringobi-gwisin-pretend.mp3",
+        "audio/jaringobi-gwisin-shoes.mp3",
+        "audio/jaringobi-gwisin-shroud.mp3",
+        "audio/jaringobi-gwisin-test.mp3",
+        "audio/jaringobi-gwisin-warehouse.mp3"
+      ],
+      "images": [
+        "images/jaringobi-gwisin-bargain.webp",
+        "images/jaringobi-gwisin-coin.webp",
+        "images/jaringobi-gwisin-dawn.webp",
+        "images/jaringobi-gwisin-end_happy.webp",
+        "images/jaringobi-gwisin-end_odd.webp",
+        "images/jaringobi-gwisin-end_twist.webp",
+        "images/jaringobi-gwisin-feast.webp",
+        "images/jaringobi-gwisin-incense.webp",
+        "images/jaringobi-gwisin-intro.webp",
+        "images/jaringobi-gwisin-lamp.webp",
+        "images/jaringobi-gwisin-ledger.webp",
+        "images/jaringobi-gwisin-neighbor.webp",
+        "images/jaringobi-gwisin-pretend.webp",
+        "images/jaringobi-gwisin-shoes.webp",
+        "images/jaringobi-gwisin-shroud.webp",
+        "images/jaringobi-gwisin-test.webp",
+        "images/jaringobi-gwisin-warehouse.webp"
       ]
     }
   ]

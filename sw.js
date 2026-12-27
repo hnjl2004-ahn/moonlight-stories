@@ -1,9 +1,9 @@
-/* 달빛 이야기극장 단독 PWA Service Worker (v1.2.0 통합 도서관).
+/* 달빛 이야기극장 단독 PWA Service Worker (v1.3.0 통합 도서관).
  * - 셸(index.html·manifest·아이콘)과 책 목록(books/index.json)만 미리 캐시한다. (가볍고 빠른 설치)
  * - books/<id>.json · audio/*.mp3 · images/*.webp 는 '요청 시 저장'하는 온디맨드 캐시.
  *   -> 책 데이터는 열 때(또는 미리 받기)만 받아오고, 앞으로 책이 늘어도 초기 설치 용량은 거의 그대로다.
  * - 버전을 올리면 이전 캐시는 자동 삭제된다. */
-const SW_VERSION = 'pwa-moonlight-v1.2.0-20261225';
+const SW_VERSION = 'pwa-moonlight-v1.3.0-20261227';
 const CACHE_PREFIX = 'pwa-moonlight-';
 const PRECACHE_URLS = [
   "./",

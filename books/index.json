@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "app": "달빛 이야기극장",
-  "version": "1.2.0",
-  "updatedAt": "2026-12-25",
-  "count": 5,
-  "totalDurationSec": 2661.6,
-  "totalSizeBytes": 20969086,
+  "version": "1.3.0",
+  "updatedAt": "2026-12-27",
+  "count": 6,
+  "totalDurationSec": 3676.4,
+  "totalSizeBytes": 27493076,
   "books": [
     {
       "id": "fox-sister",
@@ -740,6 +740,203 @@
         "images/hae-dal-onu-i-voice.webp",
         "images/hae-dal-onu-i-window.webp",
         "images/hae-dal-onu-i-yard.webp"
+      ]
+    },
+    {
+      "id": "janghwa-hongryeon",
+      "title": "장화홍련",
+      "genre": "horror",
+      "genreLabel": "👻 전설의 고향",
+      "genreName": "전설의 고향",
+      "tagline": "달빛 아래 연못에 핀 두 송이 흰 꽃. 새어머니의 모함으로 억울하게 잠든 자매의 한이 고을을 울린다.",
+      "summary": "새어머니 허씨의 모함으로 억울하게 죽은 자매 장화와 홍련. 고을 원님이 부임하자 자매의 원혼이 흰 꽃으로 나타나 진실을 밝히고, 꽃으로 다시 피어난다.",
+      "voiceLabel": "2인 대화 · 남자 이야기꾼 + 여자 이야기꾼",
+      "voices": [
+        "ko-kr-storyteller-1",
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1",
+        "원님": "ko-kr-storyteller-1",
+        "장화": "ko-kr-storyteller-9",
+        "홍련": "ko-kr-storyteller-9",
+        "허씨": "ko-kr-storyteller-9",
+        "비구니": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 17,
+      "durationSec": 1014.84,
+      "sizeBytes": 6523990,
+      "coverImage": "images/janghwa-hongryeon-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "꽃으로 다시 피어난 자매",
+          "summary": "원님의 수색으로 흰 꽃 두 송이가 드러나고 허씨의 모함이 밝혀졌다. 누명을 벗은 자매는 연못가에 꽃으로 다시 피어났다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "연못가의 두 송이 흰 꽃",
+          "summary": "진실은 밝혀지지 않은 채, 연못에 한이 서린 자매의 넋이 남았다. 달 밝은 밤이면 두 송이 흰 꽃과 웃음소리가 나타난다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "쥐 가죽 속에 숨은 계모의 눈물",
+          "summary": "약조문 한 장이 운명을 뒤집었다. 허씨의 모함은 장화를 돈으로 팔려는 약조에서 딸을 구하려는 필사적인 거짓말이었다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "잔칫날 밤, 뒤뜰의 불빛",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "follow": {
+          "title": "장독대의 쥐",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "eavesdrop": {
+          "title": "허씨의 중얼거림",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "confront": {
+          "title": "입에 물린 쥐 가죽",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "blanket": {
+          "title": "이불 속의 쥐 가죽",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "father": {
+          "title": "대청의 역모함",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "pond": {
+          "title": "청산 연못",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "sister": {
+          "title": "언니의 소식",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "magistrate": {
+          "title": "새로 부임한 원님",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "dream": {
+          "title": "꿈에 나타난 자매",
+          "chapter": "제7장",
+          "ending": null
+        },
+        "box": {
+          "title": "허씨의 비녀 상자",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "letter": {
+          "title": "허씨의 눈물",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "runaway": {
+          "title": "달빛 산길",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "hermitage": {
+          "title": "암자의 비구니",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "end_happy": {
+          "title": "꽃으로 다시 피어난 자매",
+          "chapter": "종장",
+          "ending": "해피"
+        },
+        "end_odd": {
+          "title": "연못가의 두 송이 흰 꽃",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "쥐 가죽 속에 숨은 계모의 눈물",
+          "chapter": "종장",
+          "ending": "반전"
+        }
+      },
+      "tense": [
+        "pond",
+        "sister",
+        "runaway",
+        "hermitage",
+        "end_odd",
+        "end_twist"
+      ],
+      "builtin": false,
+      "catalogId": "janghwa-hongryeon",
+      "length": "epic",
+      "availableLengths": [
+        "epic"
+      ],
+      "voice": "duo",
+      "canonInfo": {
+        "kind": "전래 고담 흐름",
+        "endingType": "해피",
+        "otherTypes": [
+          "기묘",
+          "반전"
+        ]
+      },
+      "book": "books/janghwa-hongryeon.json",
+      "audio": [
+        "audio/janghwa-hongryeon-blanket.mp3",
+        "audio/janghwa-hongryeon-box.mp3",
+        "audio/janghwa-hongryeon-confront.mp3",
+        "audio/janghwa-hongryeon-dream.mp3",
+        "audio/janghwa-hongryeon-eavesdrop.mp3",
+        "audio/janghwa-hongryeon-end_happy.mp3",
+        "audio/janghwa-hongryeon-end_odd.mp3",
+        "audio/janghwa-hongryeon-end_twist.mp3",
+        "audio/janghwa-hongryeon-father.mp3",
+        "audio/janghwa-hongryeon-follow.mp3",
+        "audio/janghwa-hongryeon-hermitage.mp3",
+        "audio/janghwa-hongryeon-intro.mp3",
+        "audio/janghwa-hongryeon-letter.mp3",
+        "audio/janghwa-hongryeon-magistrate.mp3",
+        "audio/janghwa-hongryeon-pond.mp3",
+        "audio/janghwa-hongryeon-runaway.mp3",
+        "audio/janghwa-hongryeon-sister.mp3"
+      ],
+      "images": [
+        "images/janghwa-hongryeon-blanket.webp",
+        "images/janghwa-hongryeon-box.webp",
+        "images/janghwa-hongryeon-confront.webp",
+        "images/janghwa-hongryeon-dream.webp",
+        "images/janghwa-hongryeon-eavesdrop.webp",
+        "images/janghwa-hongryeon-end_happy.webp",
+        "images/janghwa-hongryeon-end_odd.webp",
+        "images/janghwa-hongryeon-end_twist.webp",
+        "images/janghwa-hongryeon-father.webp",
+        "images/janghwa-hongryeon-follow.webp",
+        "images/janghwa-hongryeon-hermitage.webp",
+        "images/janghwa-hongryeon-intro.webp",
+        "images/janghwa-hongryeon-letter.webp",
+        "images/janghwa-hongryeon-magistrate.webp",
+        "images/janghwa-hongryeon-pond.webp",
+        "images/janghwa-hongryeon-runaway.webp",
+        "images/janghwa-hongryeon-sister.webp"
       ]
     }
   ]

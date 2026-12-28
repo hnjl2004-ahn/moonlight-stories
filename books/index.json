@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "app": "달빛 이야기극장",
-  "version": "1.4.0",
-  "updatedAt": "2026-12-27",
-  "count": 7,
-  "totalDurationSec": 4688.9,
-  "totalSizeBytes": 34887826,
+  "version": "1.5.0",
+  "updatedAt": "2026-12-28",
+  "count": 8,
+  "totalDurationSec": 5286.9,
+  "totalSizeBytes": 39516429,
   "books": [
     {
       "id": "fox-sister",
@@ -1132,6 +1132,166 @@
         "images/jaringobi-gwisin-shroud.webp",
         "images/jaringobi-gwisin-test.webp",
         "images/jaringobi-gwisin-warehouse.webp"
+      ]
+    },
+    {
+      "id": "seonnyeo-namukkun",
+      "title": "선녀와 나무꾼",
+      "genre": "folk",
+      "genreLabel": "📖 구전동화·민담",
+      "genreName": "구전동화·민담",
+      "tagline": "사슴의 부탁으로 선녀의 날개옷을 숨긴 나무꾼. 세 알의 조롱박 씨가 하늘과 땅을 잇는 동아줄이 되는 애틋한 옛이야기.",
+      "summary": "사슴의 부탁으로 선녀의 날개옷을 숨긴 나무꾼. 선녀와 혼인해 아이를 낳았지만 날개옷을 찾아간 선녀를 따라 하늘로 올랐다가 다시 만나지 못한다.",
+      "voiceLabel": "2인 대화 · 남자 이야기꾼 + 여자 선녀",
+      "voices": [
+        "ko-kr-storyteller-1",
+        "ko-kr-storyteller-9"
+      ],
+      "speakers": {
+        "이야기꾼": "ko-kr-storyteller-1",
+        "나무꾼": "ko-kr-storyteller-1",
+        "선녀": "ko-kr-storyteller-9",
+        "사슴": "ko-kr-storyteller-9"
+      },
+      "start": "intro",
+      "scenes": 12,
+      "durationSec": 597.96,
+      "sizeBytes": 4628603,
+      "coverImage": "images/seonnyeo-namukkun-intro.webp",
+      "status": "complete",
+      "endings": [
+        {
+          "type": "해피",
+          "nodeId": "end_happy",
+          "title": "하늘 문이 열린 아침",
+          "summary": "동아줄이 다 여문 뒤 끝까지 놓지 않고 하늘에 오른 나무꾼. 사슴의 간청으로 하늘 문이 열리고, 선녀와 두 아이가 달려 나와 그를 맞았다."
+        },
+        {
+          "type": "기묘",
+          "nodeId": "end_odd",
+          "title": "동아줄이 끊긴 새벽",
+          "summary": "아직 여물지 않은 조롱박 줄을 잡은 나무꾼은 하늘 문 앞에서 줄이 끊겨 떨어졌다. 그날부터 지붕 위 수탉이 새벽마다 울었고, 선녀는 그 소리만 들으며 다시 만나지 못했다."
+        },
+        {
+          "type": "반전",
+          "nodeId": "end_twist",
+          "title": "부탁의 주인은 선녀였다",
+          "summary": "날개옷을 숨기라는 부탁은 사실 선녀 자신의 청이었다. 하늘의 혼처를 피해 사람 세상에 머물고 싶었던 선녀는 날개옷을 별로 던져 버리고 나무꾼 곁에 남았다."
+        }
+      ],
+      "chapters": {
+        "intro": {
+          "title": "금강산 연못가의 사슴",
+          "chapter": "제1장",
+          "ending": null
+        },
+        "watch": {
+          "title": "나무 뒤에서 엿본 연못",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "hide": {
+          "title": "바위 틈에 숨긴 날개옷",
+          "chapter": "제2장",
+          "ending": null
+        },
+        "return": {
+          "title": "날개옷을 돌려준 나무꾼",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "marry": {
+          "title": "연못가의 백년 가약",
+          "chapter": "제3장",
+          "ending": null
+        },
+        "children": {
+          "title": "초가집의 아이 울음",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "wings_found": {
+          "title": "다락에서 찾아낸 날개옷",
+          "chapter": "제5장",
+          "ending": null
+        },
+        "deer_again": {
+          "title": "뒷마당의 조롱박 세 씨",
+          "chapter": "제6장",
+          "ending": null
+        },
+        "deer_truth": {
+          "title": "사슴이 털어놓은 참뜻",
+          "chapter": "제4장",
+          "ending": null
+        },
+        "end_happy": {
+          "title": "하늘 문이 열린 아침",
+          "chapter": "종장",
+          "ending": "해피"
+        },
+        "end_odd": {
+          "title": "동아줄이 끊긴 새벽",
+          "chapter": "종장",
+          "ending": "기묘"
+        },
+        "end_twist": {
+          "title": "부탁의 주인은 선녀였다",
+          "chapter": "종장",
+          "ending": "반전"
+        }
+      },
+      "tense": [
+        "return",
+        "wings_found",
+        "deer_truth",
+        "deer_again",
+        "end_odd",
+        "end_twist"
+      ],
+      "builtin": false,
+      "catalogId": "seonnyeo-namukkun",
+      "length": "long",
+      "availableLengths": [
+        "long"
+      ],
+      "voice": "duo",
+      "canonInfo": {
+        "kind": "전래 동화 흐름",
+        "endingType": "기묘",
+        "otherTypes": [
+          "해피",
+          "반전"
+        ]
+      },
+      "book": "books/seonnyeo-namukkun.json",
+      "audio": [
+        "audio/seonnyeo-namukkun-children.mp3",
+        "audio/seonnyeo-namukkun-deer_again.mp3",
+        "audio/seonnyeo-namukkun-deer_truth.mp3",
+        "audio/seonnyeo-namukkun-end_happy.mp3",
+        "audio/seonnyeo-namukkun-end_odd.mp3",
+        "audio/seonnyeo-namukkun-end_twist.mp3",
+        "audio/seonnyeo-namukkun-hide.mp3",
+        "audio/seonnyeo-namukkun-intro.mp3",
+        "audio/seonnyeo-namukkun-marry.mp3",
+        "audio/seonnyeo-namukkun-return.mp3",
+        "audio/seonnyeo-namukkun-watch.mp3",
+        "audio/seonnyeo-namukkun-wings_found.mp3"
+      ],
+      "images": [
+        "images/seonnyeo-namukkun-children.webp",
+        "images/seonnyeo-namukkun-deer_again.webp",
+        "images/seonnyeo-namukkun-deer_truth.webp",
+        "images/seonnyeo-namukkun-end_happy.webp",
+        "images/seonnyeo-namukkun-end_odd.webp",
+        "images/seonnyeo-namukkun-end_twist.webp",
+        "images/seonnyeo-namukkun-hide.webp",
+        "images/seonnyeo-namukkun-intro.webp",
+        "images/seonnyeo-namukkun-marry.webp",
+        "images/seonnyeo-namukkun-return.webp",
+        "images/seonnyeo-namukkun-watch.webp",
+        "images/seonnyeo-namukkun-wings_found.webp"
       ]
     }
   ]
